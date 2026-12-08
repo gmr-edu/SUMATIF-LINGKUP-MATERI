@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Sumatif Kelas 4 SD — Rekapan Otomatis Per TP & Mapel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              teal: '#0D9488',
+              amber: '#F59E0B',
+              rose: '#E11D48',
+              sky: '#0284C7'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #EEF2FF 0%, #F0FDFA 50%, #FFFBEB 100%);
+      min-height: 100vh;
+    }
+    .option-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-950">
+  <!-- Main Application Container -->
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur border border-indigo-100 rounded-3xl shadow-sm p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 via-sky-500 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-1">
+              <span>Kurikulum Merdeka • Fase B</span>
+              <span>•</span>
+              <span>Semester Ganjil 2026/2027</span>
+            </div>
+            <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+              Kuis Sumatif Kelas 4 SD — Rekap Otomatis Per TP
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              6 Mata Pelajaran × 25 Soal Pilihan Ganda (150 Soal) • Nilai Akhir Mapel = Rata-rata Nilai Per TP Tiap Bab
+            </p>
+          </div>
+        </div>
+
+        <!-- Student Identity & Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3">
+          <div class="flex-1 min-w-[140px]">
+            <label for="student-name" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">Nama Siswa</label>
+            <input id="student-name" type="text" placeholder="Ketik namamu..." class="w-full px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="w-24 sm:w-28">
+            <label for="student-no" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">No. Absen</label>
+            <input id="student-no" type="text" placeholder="01" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-end gap-2 pt-2 sm:pt-4">
+            <button id="btn-save-student-result" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer" title="Simpan hasil siswa saat ini ke daftar rekap">
+              Simpan Hasil
+            </button>
+            <button id="btn-view-recap" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
+              Rekap Nilai
+            </button>
+            <button id="btn-teacher-portal" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">
+              Portal Guru
+            </button>
+            <button id="btn-reset-all" type="button" class="px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 transition cursor-pointer" title="Reset semua jawaban">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Selector Tabs -->
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilih Mata Pelajaran (25 Soal Pilihan Ganda / Mapel)</span>
+          <span id="overall-progress-badge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">0 / 150 Soal Dijawab</span>
+        </div>
+        <div id="subject-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+      </div>
+    </header>
+
+    <!-- Status Banner / Toast Message Box -->
+    <div id="feedback-banner" class="hidden mb-4 rounded-2xl px-4 py-3 text-sm font-medium border transition-all"></div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left / Center: Quiz Question Area (8 cols) -->
+      <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <!-- Active Subject & Bab Info Bar -->
+        <div id="subject-header-card" class="p-4 sm:p-6 bg-gradient-to-r from-indigo-600 to-sky-600 text-white"></div>
+
+        <!-- Question Filter & Navigator Strip -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold text-slate-600">Nomor Soal:</span>
+            <div id="question-numbers" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="instant-feedback-toggle" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none bg-white px-2.5 py-1.5 rounded-xl border border-slate-200">
+              <input id="instant-feedback-toggle" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>Umpan Balik Langsung</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="question-container" class="p-4 sm:p-7"></div>
+
+        <!-- Bottom Question Controls -->
+        <div class="px-4 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            ← Sebelumnya
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-clear-answer" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-amber-50 text-amber-700 border border-amber-200 transition cursor-pointer">
+              Hapus Jawaban
+            </button>
+            <button id="btn-finish-subject" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
+              Lihat Rekap Mapel Ini
+            </button>
+          </div>
+
+          <button id="btn-next" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            Berikutnya →
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Automatic Recap Per TP & Subject Average (4 cols) -->
+      <aside id="recap-panel" class="lg:col-span-4 space-y-5">
+        <!-- Active Subject TP Breakdown Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Rekap Otomatis Per TP</span>
+              <h2 id="recap-subject-title" class="font-display text-lg font-bold text-slate-900 mt-1">IPAS (Bab 1–4)</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 font-medium">Rata-rata TP Mapel</div>
+              <div id="recap-subject-avg" class="font-display text-2xl font-bold text-indigo-600">0,0</div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 leading-relaxed mb-3.5 bg-slate-50 p-2.5 rounded-2xl border border-slate-100">
+            <strong>Rumus Penilaian:</strong> Skor tiap TP = <span class="font-semibold">(Benar ÷ Total Soal TP) × 100</span>. Nilai akhir tiap mapel = <strong>rata-rata seluruh TP</strong> pada bab yang diujikan.
+          </p>
+
+          <div id="tp-breakdown-list" class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- All 6 Subjects Final Recap Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Rekap Semua Mapel</span>
+              <h2 class="font-display text-lg font-bold text-slate-900 mt-1">Nilai Akhir Tiap Mapel</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-500 font-medium">Rata-rata Umum</div>
+              <div id="grand-average-score" class="font-display text-2xl font-bold text-teal-600">0,0</div>
+            </div>
+          </div>
+
+          <div id="all-subjects-summary" class="space-y-2"></div>
+
+          <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+            <button id="btn-copy-recap" type="button" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer">
+              Salin Rekap Nilai
+            </button>
+            <button id="btn-print-recap" type="button" class="flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer">
+              Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Detailed Full Recap Modal / Drawer Section -->
+    <section id="full-recap-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-teal-600 text-white flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold">Rekapitulasi Lengkap Nilai Sumatif Per TP & Mapel</h3>
+            <p id="modal-student-subtitle" class="text-xs text-indigo-100 mt-0.5">Kelas 4 SD • Semester Ganjil 2026/2027</p>
+          </div>
+          <button id="btn-close-modal" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div id="full-recap-content" class="p-4 sm:p-6 overflow-y-auto custom-scroll space-y-5"></div>
+
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
+          <button id="btn-modal-copy" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+            Salin Teks Rekap
+          </button>
+          <button id="btn-modal-print" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white cursor-pointer">
+            Cetak Rekap
+          </button>
+          <button id="btn-modal-done" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teacher Portal Modal (Password Protected: Tahura*1028) -->
+    <section id="teacher-portal-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-indigo-600 text-white flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold">Portal Guru Kelas 4 SD</h3>
+            <p class="text-xs text-amber-50 mt-0.5">Pantau hasil akhir seluruh siswa kelas 4 per mata pelajaran &amp; per TP</p>
+          </div>
+          <button id="btn-close-teacher-modal" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Step 1: Password Gate -->
+        <div id="teacher-login-box" class="p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl font-bold mb-3">
+            🔒
+          </div>
+          <h4 class="font-display text-xl font-bold text-slate-900">Masuk ke Portal Guru Kelas</h4>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md mt-1 mb-4">
+            Masukkan kata sandi guru kelas untuk melihat hasil akhir siswa pada setiap mata pelajaran.
+          </p>
+          <div class="w-full max-w-sm space-y-3">
+            <input
+              id="teacher-password-input"
+              type="password"
+              placeholder="Masukkan kata sandi guru..."
+              class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+            <p id="teacher-login-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+              Kata sandi salah. Silakan periksa kembali kata sandi portal guru.
+            </p>
+            <button id="btn-teacher-login-submit" type="button" class="w-full px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+              Buka Portal Guru
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Authenticated Teacher Dashboard -->
+        <div id="teacher-dashboard-box" class="hidden p-4 sm:p-6 overflow-y-auto custom-scroll space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Akses Guru Terverifikasi</span>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                Daftar siswa kelas 4 dapat dipilih langsung atau ditambahkan siswa baru. Klik <strong>Simpan Hasil</strong> pada header untuk merekam progres siswa aktif.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-teacher-save-current" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white cursor-pointer">
+                + Rekam Siswa Aktif
+              </button>
+              <button id="btn-teacher-lock" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
+                Kunci Portal
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Student to Class 4 Roster -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Tambah Nama Siswa Kelas 4</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="new-class4-no" type="text" placeholder="No. Absen (mis. 09)" class="sm:w-32 px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="new-class4-name" type="text" placeholder="Nama lengkap siswa kelas 4..." class="flex-1 px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btn-add-class4-student" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+                Tambah ke Daftar Kelas 4
+              </button>
+            </div>
+          </div>
+
+          <!-- Student Final Scores Per Subject Table -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base">Hasil Akhir Siswa Setiap Mata Pelajaran</h4>
+              <span id="teacher-student-count" class="text-xs font-semibold text-slate-600">0 Siswa Terdaftar</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                    <th class="py-2.5 px-3 font-bold">Absen</th>
+                    <th class="py-2.5 px-3 font-bold">Nama Siswa Kelas 4</th>
+                    <th class="py-2.5 px-3 font-bold text-center">IPAS</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Matematika</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Pancasila</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Seni Rupa</th>
+                    <th class="py-2.5 px-3 font-bold text-center">PJOK</th>
+                    <th class="py-2.5 px-3 font-bold text-center">B. Indo</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Rata-Rata</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-scores-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Selected Student Detail Breakdown -->
+          <div id="teacher-selected-detail" class="hidden border border-indigo-200 bg-indigo-50/40 rounded-2xl p-4 space-y-3"></div>
+        </div>
+
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button id="btn-teacher-modal-close-footer" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * KUIS SUMATIF KELAS 4 SD (KURIKULUM MERDEKA)
+     * - 6 Mapel x 25 Soal Pilihan Ganda = 150 Soal
+     * - Lingkup Bab sesuai permintaan:
+     *   1. IPAS: Bab 1 - 4 (TP 1 s.d. TP 11 sesuai ATP)
+     *   2. Matematika: Bab 1 - 3 (TP 1 s.d. TP 6 sesuai ATP)
+     *   3. Pendidikan Pancasila: Bab 1 - 2 (TP 1 s.d. TP 4 sesuai ATP)
+     *   4. Seni Rupa: Bab 1 - 3 (TP 1 s.d. TP 3 sesuai ATP)
+     *   5. PJOK: Bab 1 - 3 (TP 1 s.d. TP 3 sesuai ATP)
+     *   6. Bahasa Indonesia: Bab 1 - 4 (TP 1 s.d. TP 7 sesuai ATP)
+     * - Penilaian otomatis per TP dan rata-rata nilai akhir tiap mapel
+     * =========================================================================
+     */
+
+    const QUIZ_DATA = {
+      ipas: {
+        id: 'ipas',
+        name: 'IPAS',
+        fullName: 'Ilmu Pengetahuan Alam dan Sosial',
+        scopeLabel: 'Bab 1 – Bab 4 (ATP TP 1–11)',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        gradient: 'from-emerald-600 via-teal-600 to-sky-600',
+        tps: [
+          {
+            id: 'IPAS-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Sumber & Perubahan Bentuk Energi',
+            desc: 'Menyebutkan sumber energi dan mengelompokkan perubahan bentuk energi dalam kehidupan sehari-hari (C3).'
+          },
+          {
+            id: 'IPAS-TP2',
+            bab: 'Bab 1',
+            label: 'TP 2 (Bab 1): Fotosintesis & Analisis Data',
+            desc: 'Menjelaskan proses fotosintesis serta menganalisis peran cahaya matahari, air, dan CO₂ (C4).'
+          },
+          {
+            id: 'IPAS-TP3',
+            bab: 'Bab 1',
+            label: 'TP 3 (Bab 1): PLTA, PLTU, PLTS & Manfaatnya',
+            desc: 'Menjelaskan alasan perubahan energi serta menganalisis contoh PLTA, PLTU, dan PLTS (C4).'
+          },
+          {
+            id: 'IPAS-TP4',
+            bab: 'Bab 2',
+            label: 'TP 4 (Bab 2): Macam-Macam Gaya',
+            desc: 'Membedakan gaya otot, gesek, magnet, dan gravitasi beserta contoh sehari-hari (C4).'
+          },
+          {
+            id: 'IPAS-TP5',
+            bab: 'Bab 2',
+            label: 'TP 5 (Bab 2): Pengaruh Gaya terhadap Benda',
+            desc: 'Menentukan jenis gaya (termasuk pegas) dan pengaruhnya terhadap arah, gerak, dan bentuk benda (C3).'
+          },
+          {
+            id: 'IPAS-TP6',
+            bab: 'Bab 3',
+            label: 'TP 6 (Bab 3): Unsur, Jenis Peta & Lokasi Wilayah',
+            desc: 'Mengenali unsur peta, peta konvensional/digital, serta letak kabupaten/kota dan provinsi (C1).'
+          },
+          {
+            id: 'IPAS-TP7',
+            bab: 'Bab 3',
+            label: 'TP 7 (Bab 3): Bentang Alam Daratan & Perairan',
+            desc: 'Mengelompokkan bentang alam daratan dan perairan beserta contohnya (C2).'
+          },
+          {
+            id: 'IPAS-TP8',
+            bab: 'Bab 3',
+            label: 'TP 8 (Bab 3): Lapisan Bumi, Endogen & Eksogen',
+            desc: 'Menjelaskan struktur lapisan Bumi serta tenaga endogen dan eksogen pembentuk bentang alam (C2).'
+          },
+          {
+            id: 'IPAS-TP9',
+            bab: 'Bab 3',
+            label: 'TP 9 (Bab 3): Gerak Lempeng Tektonik',
+            desc: 'Menentukan arah gerak lempeng divergen, konvergen, transform dan dampaknya (C3).'
+          },
+          {
+            id: 'IPAS-TP10',
+            bab: 'Bab 4',
+            label: 'TP 10 (Bab 4): Musim, Iklim & Mitigasi',
+            desc: 'Membedakan musim dan iklim, jenis iklim, dampak, serta solusi mitigasi (C4).'
+          },
+          {
+            id: 'IPAS-TP11',
+            bab: 'Bab 4',
+            label: 'TP 11 (Bab 4): Efek Rumah Kaca & Perubahan Iklim',
+            desc: 'Menganalisis hubungan efek rumah kaca dengan perubahan iklim dan solusi pelestarian SDA (C4).'
+          }
+        ],
+        questions: [
+          // TP 1 (3 soal)
+          {
+            id: 'ipas-1', tpId: 'IPAS-TP1', bab: 'Bab 1',
+            q: 'Saat kita menyalakan setrika listrik untuk merapikan baju seragam, perubahan bentuk energi yang terjadi adalah...',
+            options: ['Energi listrik menjadi energi panas', 'Energi panas menjadi energi gerak', 'Energi kimia menjadi energi cahaya', 'Energi gerak menjadi energi bunyi'],
+            ans: 0,
+            exp: 'Setrika mengubah energi listrik menjadi energi panas untuk melicinkan pakaian.'
+          },
+          {
+            id: 'ipas-2', tpId: 'IPAS-TP1', bab: 'Bab 1',
+            q: 'Baterai yang digunakan pada mainan mobil-mobilan menyimpan energi kimia yang kemudian diubah menjadi energi listrik, lalu menjadi...',
+            options: ['Energi gerak dan bunyi', 'Energi cahaya matahari', 'Energi panas bumi', 'Energi nuklir'],
+            ans: 0,
+            exp: 'Energi listrik dari baterai pada mainan mobil diubah menjadi energi gerak dan bunyi.'
+          },
+          {
+            id: 'ipas-3', tpId: 'IPAS-TP1', bab: 'Bab 1',
+            q: 'Kegiatan manusia berikut yang memanfaatkan perubahan energi kimia (dari makanan) menjadi energi gerak adalah...',
+            options: ['Bersepeda ke sekolah setelah sarapan', 'Menjemur pakaian di bawah matahari', 'Menyalakan lampu belajar di malam hari', 'Memanaskan air dengan kompor gas'],
+            ans: 0,
+            exp: 'Makanan yang kita konsumsi memiliki energi kimia yang diubah tubuh menjadi energi gerak saat beraktivitas.'
+          },
+          // TP 2 (2 soal)
+          {
+            id: 'ipas-4', tpId: 'IPAS-TP2', bab: 'Bab 1',
+            q: 'Dalam proses fotosintesis pada tumbuhan hijau, zat yang berfungsi menangkap energi cahaya matahari adalah...',
+            options: ['Klorofil', 'Karbon dioksida', 'Akar serabut', 'Air tanah'],
+            ans: 0,
+            exp: 'Klorofil (zat hijau daun) menangkap energi cahaya matahari untuk membantu proses fotosintesis.'
+          },
+          {
+            id: 'ipas-5', tpId: 'IPAS-TP2', bab: 'Bab 1',
+            q: 'Aga menaruh dua pot tanaman: Pot A di halaman terkena matahari dan Pot B di lemari tertutup. Setelah dua minggu, Pot B layu karena kekurangan...',
+            options: ['Cahaya matahari untuk fotosintesis', 'Pupuk kandang setiap hari', 'Suara musik di sekitarnya', 'Angin kencang di malam hari'],
+            ans: 0,
+            exp: 'Tanpa cahaya matahari, tumbuhan tidak dapat melakukan fotosintesis secara optimal untuk membuat makanan.'
+          },
+          // TP 3 (2 soal)
+          {
+            id: 'ipas-6', tpId: 'IPAS-TP3', bab: 'Bab 1',
+            q: 'Pada Pembangkit Listrik Tenaga Air (PLTA), aliran air bendungan memutar turbin dan generator sehingga menghasilkan...',
+            options: ['Energi listrik', 'Energi minyak bumi', 'Energi angin kencang', 'Energi fosil'],
+            ans: 0,
+            exp: 'PLTA mengubah energi potensial/gerak air menjadi gerak turbin dan generator, lalu menjadi energi listrik.'
+          },
+          {
+            id: 'ipas-7', tpId: 'IPAS-TP3', bab: 'Bab 1',
+            q: 'Keunggulan utama Pembangkit Listrik Tenaga Surya (PLTS) dibandingkan pembangkit berbahan bakar batu bara adalah...',
+            options: ['Memanfaatkan energi matahari yang bersih dan tidak cepat habis', 'Memerlukan pembakaran batu bara dalam jumlah besar', 'Hanya dapat menyala di dalam ruangan gelap', 'Menghasilkan asap hitam yang tebal'],
+            ans: 0,
+            exp: 'PLTS menggunakan energi surya yang terbarukan dan ramah lingkungan.'
+          },
+          // TP 4 (2 soal)
+          {
+            id: 'ipas-8', tpId: 'IPAS-TP4', bab: 'Bab 2',
+            q: 'Saat Banu mendorong peti kayu di lantai kelas, gaya yang digunakan Banu untuk mendorong peti tersebut adalah...',
+            options: ['Gaya otot', 'Gaya magnet', 'Gaya gravitasi', 'Gaya pegas'],
+            ans: 0,
+            exp: 'Dorongan dan tarikan yang dilakukan manusia atau hewan menggunakan tubuhnya disebut gaya otot.'
+          },
+          {
+            id: 'ipas-9', tpId: 'IPAS-TP4', bab: 'Bab 2',
+            q: 'Buah mangga yang matang jatuh ke tanah dari tangkainya karena tarikan...',
+            options: ['Gaya gravitasi bumi', 'Gaya pegas karet', 'Gaya gesek udara', 'Gaya magnet batang'],
+            ans: 0,
+            exp: 'Gaya gravitasi menarik semua benda ke arah pusat gravitasi Bumi.'
+          },
+          // TP 5 (2 soal)
+          {
+            id: 'ipas-10', tpId: 'IPAS-TP5', bab: 'Bab 2',
+            q: 'Saat karet ketapel ditarik lalu dilepaskan, karet kembali ke bentuk semula dan melontarkan kerikil. Hal ini menunjukkan adanya...',
+            options: ['Gaya pegas yang mengubah bentuk dan menggerakkan benda', 'Gaya magnet yang menarik batu', 'Gaya gravitasi yang menghentikan angin', 'Gaya gesek yang mencairkan benda'],
+            ans: 0,
+            exp: 'Benda elastis seperti karet memiliki gaya pegas yang bekerja saat diregangkan/ditekan dan dilepaskan.'
+          },
+          {
+            id: 'ipas-11', tpId: 'IPAS-TP5', bab: 'Bab 2',
+            q: 'Arah gaya gesek yang terjadi antara sol sepatu dan permukaan lantai saat kita berjalan selalu...',
+            options: ['Berlawanan dengan arah gerak benda', 'Sama persis dengan arah angin', 'Mengarah ke atas langit', 'Selalu lurus ke arah utara'],
+            ans: 0,
+            exp: 'Gaya gesek selalu berlawanan arah dengan kecenderungan arah gerak benda.'
+          },
+          // TP 6 (2 soal)
+          {
+            id: 'ipas-12', tpId: 'IPAS-TP6', bab: 'Bab 3',
+            q: 'Bagian peta yang berfungsi menunjukkan arti dari simbol-simbol, warna, dan tanda yang ada pada peta disebut...',
+            options: ['Legenda', 'Judul peta', 'Garis lintang', 'Arah mata angin'],
+            ans: 0,
+            exp: 'Legenda memuat keterangan arti simbol dan tanda pada peta agar mudah dibaca.'
+          },
+          {
+            id: 'ipas-13', tpId: 'IPAS-TP6', bab: 'Bab 3',
+            q: 'Contoh penggunaan peta digital dalam kehidupan sehari-hari adalah...',
+            options: ['Mencari rute jalan di aplikasi peta ponsel', 'Membuka buku atlas cetak di perpustakaan', 'Menggambar denah rumah di kertas karton', 'Melihat papan informasi kayu di balai desa'],
+            ans: 0,
+            exp: 'Peta digital diakses melalui perangkat elektronik/aplikasi peta seperti ponsel atau komputer.'
+          },
+          // TP 7 (2 soal)
+          {
+            id: 'ipas-14', tpId: 'IPAS-TP7', bab: 'Bab 3',
+            q: 'Kelompok bentang alam yang termasuk bentang alam perairan adalah...',
+            options: ['Sungai, danau, dan laut', 'Gunung, bukit, dan dataran tinggi', 'Lembah, padang rumput, dan gunung', 'Bukit, lereng, dan dataran rendah'],
+            ans: 0,
+            exp: 'Sungai, danau, dan laut merupakan bentang alam perairan.'
+          },
+          {
+            id: 'ipas-15', tpId: 'IPAS-TP7', bab: 'Bab 3',
+            q: 'Wilayah permukaan bumi yang luas, datar, dan terletak di daerah rendah serta umumnya cocok untuk pertanian dan permukiman disebut...',
+            options: ['Dataran rendah', 'Palung laut', 'Gunung api aktif', 'Tebing curam'],
+            ans: 0,
+            exp: 'Dataran rendah merupakan bentang alam daratan yang datar dan berada pada ketinggian rendah.'
+          },
+          // TP 8 (2 soal)
+          {
+            id: 'ipas-16', tpId: 'IPAS-TP8', bab: 'Bab 3',
+            q: 'Urutan lapisan struktur Bumi dari bagian terluar tempat kita tinggal hingga ke bagian terdalam adalah...',
+            options: ['Kerak, mantel, inti luar, inti dalam', 'Inti dalam, inti luar, mantel, kerak', 'Mantel, kerak, inti dalam, inti luar', 'Inti luar, kerak, mantel, inti dalam'],
+            ans: 0,
+            exp: 'Dari luar ke dalam, struktur lapisan Bumi terdiri atas kerak, mantel, inti luar, dan inti dalam.'
+          },
+          {
+            id: 'ipas-17', tpId: 'IPAS-TP8', bab: 'Bab 3',
+            q: 'Letusan gunung berapi dan pergerakan kerak bumi yang membentuk gunung termasuk tenaga...',
+            options: ['Endogen (dari dalam bumi)', 'Eksogen (dari luar bumi)', 'Angin darat saja', 'Listrik statis'],
+            ans: 0,
+            exp: 'Tenaga endogen adalah tenaga yang berasal dari dalam Bumi, seperti aktivitas vulkanik dan tektonik.'
+          },
+          // TP 9 (2 soal)
+          {
+            id: 'ipas-18', tpId: 'IPAS-TP9', bab: 'Bab 3',
+            q: 'Pergerakan dua lempeng tektonik yang saling bergerak menjauh satu sama lain disebut pergerakan...',
+            options: ['Divergen', 'Konvergen', 'Transform', 'Horizontal'],
+            ans: 0,
+            exp: 'Divergen adalah pergerakan dua lempeng yang saling menjauh.'
+          },
+          {
+            id: 'ipas-19', tpId: 'IPAS-TP9', bab: 'Bab 3',
+            q: 'Pergerakan dua lempeng yang saling bertumbukan/mendekat hingga salah satu lempeng menghunjam ke bawah disebut...',
+            options: ['Konvergen', 'Divergen', 'Transform', 'Rotasi'],
+            ans: 0,
+            exp: 'Konvergen terjadi ketika dua lempeng saling mendekat dan bertumbukan.'
+          },
+          // TP 10 (3 soal)
+          {
+            id: 'ipas-20', tpId: 'IPAS-TP10', bab: 'Bab 4',
+            q: 'Perbedaan utama antara musim dan iklim adalah...',
+            options: ['Musim berganti dalam jangka waktu setahun, sedangkan iklim adalah rata-rata cuaca dalam waktu puluhan tahun', 'Musim terjadi hanya satu jam, sedangkan iklim terjadi setiap menit', 'Iklim selalu sama di seluruh dunia, sedangkan musim tidak pernah berganti', 'Musim hanya ada di laut, sedangkan iklim hanya ada di gunung'],
+            ans: 0,
+            exp: 'Iklim merupakan pola rata-rata cuaca dalam jangka panjang (10–30 tahun atau lebih), sedangkan musim berulang dalam periode tahunan.'
+          },
+          {
+            id: 'ipas-21', tpId: 'IPAS-TP10', bab: 'Bab 4',
+            q: 'Karena terletak di sekitar garis khatulistiwa, Indonesia beriklim tropis dan memiliki dua musim utama, yaitu...',
+            options: ['Musim hujan dan musim kemarau', 'Musim semi dan musim gugur', 'Musim dingin dan musim panas', 'Musim salju dan musim semi'],
+            ans: 0,
+            exp: 'Wilayah beriklim tropis seperti Indonesia umumnya mengalami musim hujan dan musim kemarau.'
+          },
+          {
+            id: 'ipas-22', tpId: 'IPAS-TP10', bab: 'Bab 4',
+            q: 'Salah satu upaya mitigasi (mengurangi risiko) dampak musim kemarau panjang dan perubahan iklim di lingkungan sekolah adalah...',
+            options: ['Menanam dan merawat pohon serta menghemat air bersih', 'Membakar sampah plastik di halaman sekolah', 'Menebang semua pohon peneduh', 'Membiarkan keran air mengalir terus'],
+            ans: 0,
+            exp: 'Penghijauan dan penghematan air membantu menjaga keseimbangan lingkungan dan ketersediaan air.'
+          },
+          // TP 11 (3 soal)
+          {
+            id: 'ipas-23', tpId: 'IPAS-TP11', bab: 'Bab 4',
+            q: 'Efek rumah kaca terjadi ketika gas-gas seperti karbon dioksida (CO₂) di atmosfer...',
+            options: ['Menahan panas matahari sehingga suhu Bumi meningkat', 'Menghilangkan seluruh oksigen di Bumi', 'Membuat hujan es setiap hari di khatulistiwa', 'Menghentikan perputaran Bumi'],
+            ans: 0,
+            exp: 'Peningkatan gas rumah kaca menahan lebih banyak panas di atmosfer sehingga memicu pemanasan global dan perubahan iklim.'
+          },
+          {
+            id: 'ipas-24', tpId: 'IPAS-TP11', bab: 'Bab 4',
+            q: 'Dampak nyata dari pemanasan global dan perubahan iklim terhadap lingkungan global adalah...',
+            options: ['Mencairnya es di kutub dan naiknya permukaan air laut', 'Bertambahnya luas hutan hujan secara otomatis', 'Hilangnya seluruh awan di langit', 'Mendinginnya suhu seluruh lautan secara drastis'],
+            ans: 0,
+            exp: 'Suhu global yang meningkat memicu mencairnya es di kutub dan kenaikan permukaan air laut.'
+          },
+          {
+            id: 'ipas-25', tpId: 'IPAS-TP11', bab: 'Bab 4',
+            q: 'Tindakan nyata yang paling tepat untuk mengurangi gas karbon dan melestarikan sumber daya alam adalah...',
+            options: ['Berjalan kaki/bersepeda untuk jarak dekat serta mendaur ulang barang', 'Menyalakan lampu dan AC sepanjang hari walau ruangan kosong', 'Membuang limbah ke sungai', 'Menebang hutan secara liar'],
+            ans: 0,
+            exp: 'Mengurangi emisi kendaraan untuk jarak dekat, hemat energi, dan menjaga kelestarian alam membantu menekan laju perubahan iklim.'
+          }
+        ]
+      },
+
+      matematika: {
+        id: 'matematika',
+        name: 'Matematika',
+        fullName: 'Matematika',
+        scopeLabel: 'Bab 1 – Bab 3 (ATP TP 1–6)',
+        badgeColor: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        gradient: 'from-indigo-600 via-blue-600 to-cyan-600',
+        tps: [
+          {
+            id: 'MTK-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Bilangan Cacah s.d. 10.000 & Nilai Tempat',
+            desc: 'Membaca, menulis, dan menentukan nilai tempat bilangan cacah sampai 10.000 (C3).'
+          },
+          {
+            id: 'MTK-TP2',
+            bab: 'Bab 1',
+            label: 'TP 2 (Bab 1): Membandingkan & Mengurutkan Bilangan',
+            desc: 'Membandingkan (<, >, =) dan mengurutkan bilangan cacah sampai 10.000 (C3).'
+          },
+          {
+            id: 'MTK-TP3',
+            bab: 'Bab 2',
+            label: 'TP 3 (Bab 2): Penjumlahan & Pengurangan s.d. 1.000',
+            desc: 'Menyelesaikan masalah penjumlahan dan pengurangan bilangan cacah sampai 1.000 (C3).'
+          },
+          {
+            id: 'MTK-TP4',
+            bab: 'Bab 2',
+            label: 'TP 4 (Bab 2): Perkalian Bilangan Cacah s.d. 100',
+            desc: 'Menyelesaikan masalah perkalian bilangan cacah sampai 100 menggunakan gambar/simbol/cerita (C3).'
+          },
+          {
+            id: 'MTK-TP5',
+            bab: 'Bab 2',
+            label: 'TP 5 (Bab 2): Pembagian Bilangan Cacah s.d. 100',
+            desc: 'Menyelesaikan masalah pembagian bilangan cacah sampai 100 secara tepat (C3).'
+          },
+          {
+            id: 'MTK-TP6',
+            bab: 'Bab 3',
+            label: 'TP 6 (Bab 3): Faktor & Kelipatan Bilangan',
+            desc: 'Menyebutkan faktor dan kelipatan suatu bilangan serta menunjukkan contohnya (C1).'
+          }
+        ],
+        questions: [
+          // TP 1 (5 soal)
+          {
+            id: 'mtk-1', tpId: 'MTK-TP1', bab: 'Bab 1',
+            q: 'Lambang bilangan dari "enam ribu empat ratus dua puluh lima" adalah...',
+            options: ['6.425', '6.245', '6.452', '6.524'],
+            ans: 0,
+            exp: 'Enam ribu (6.000) + empat ratus (400) + dua puluh lima (25) = 6.425.'
+          },
+          {
+            id: 'mtk-2', tpId: 'MTK-TP1', bab: 'Bab 1',
+            q: 'Pada bilangan 8.372, nilai tempat angka 3 adalah...',
+            options: ['Ratusan', 'Ribuan', 'Puluhan', 'Satuan'],
+            ans: 0,
+            exp: '8 = ribuan, 3 = ratusan, 7 = puluhan, 2 = satuan.'
+          },
+          {
+            id: 'mtk-3', tpId: 'MTK-TP1', bab: 'Bab 1',
+            q: 'Nilai angka 7 pada bilangan 4.719 adalah...',
+            options: ['700', '7.000', '70', '7'],
+            ans: 0,
+            exp: 'Angka 7 berada di tempat ratusan, sehingga nilainya 700.'
+          },
+          {
+            id: 'mtk-4', tpId: 'MTK-TP1', bab: 'Bab 1',
+            q: 'Bentuk panjang dari bilangan 5.084 yang tepat adalah...',
+            options: ['5.000 + 0 + 80 + 4', '5.000 + 800 + 40 + 0', '500 + 80 + 4', '5.000 + 800 + 4'],
+            ans: 0,
+            exp: '5.084 terdiri atas 5 ribuan (5.000), 0 ratusan (0), 8 puluhan (80), dan 4 satuan (4).'
+          },
+          {
+            id: 'mtk-5', tpId: 'MTK-TP1', bab: 'Bab 1',
+            q: 'Bilangan yang terdiri atas 9 ribuan, 2 ratusan, 0 puluhan, dan 6 satuan adalah...',
+            options: ['9.206', '9.260', '9.026', '9.620'],
+            ans: 0,
+            exp: '9.000 + 200 + 0 + 6 = 9.206.'
+          },
+          // TP 2 (4 soal)
+          {
+            id: 'mtk-6', tpId: 'MTK-TP2', bab: 'Bab 1',
+            q: 'Tanda perbandingan yang tepat untuk membandingkan 3.845 ... 3.854 adalah...',
+            options: ['<', '>', '=', '+'],
+            ans: 0,
+            exp: 'Ribuan sama (3), ratusan sama (8), tetapi puluhan 4 kurang dari 5, jadi 3.845 < 3.854.'
+          },
+          {
+            id: 'mtk-7', tpId: 'MTK-TP2', bab: 'Bab 1',
+            q: 'Tanda perbandingan yang tepat untuk 7.120 ... 7.102 adalah...',
+            options: ['>', '<', '=', '-'],
+            ans: 0,
+            exp: '7.120 lebih besar dari 7.102 karena puluhan 20 > 02.'
+          },
+          {
+            id: 'mtk-8', tpId: 'MTK-TP2', bab: 'Bab 1',
+            q: 'Urutan bilangan 4.510, 4.150, 4.501, 4.105 dari yang TERKECIL adalah...',
+            options: ['4.105, 4.150, 4.501, 4.510', '4.150, 4.105, 4.510, 4.501', '4.510, 4.501, 4.150, 4.105', '4.105, 4.501, 4.150, 4.510'],
+            ans: 0,
+            exp: 'Urutan dari terkecil: 4.105 < 4.150 < 4.501 < 4.510.'
+          },
+          {
+            id: 'mtk-9', tpId: 'MTK-TP2', bab: 'Bab 1',
+            q: 'Urutan bilangan 2.900, 9.200, 2.090, 9.020 dari yang TERBESAR adalah...',
+            options: ['9.200, 9.020, 2.900, 2.090', '9.020, 9.200, 2.090, 2.900', '2.090, 2.900, 9.020, 9.200', '9.200, 2.900, 9.020, 2.090'],
+            ans: 0,
+            exp: 'Urutan dari terbesar: 9.200 > 9.020 > 2.900 > 2.090.'
+          },
+          // TP 3 (4 soal)
+          {
+            id: 'mtk-10', tpId: 'MTK-TP3', bab: 'Bab 2',
+            q: 'Hasil dari 465 + 278 adalah...',
+            options: ['743', '733', '643', '753'],
+            ans: 0,
+            exp: '465 + 278 = 743.'
+          },
+          {
+            id: 'mtk-11', tpId: 'MTK-TP3', bab: 'Bab 2',
+            q: 'Hasil dari 820 - 345 adalah...',
+            options: ['475', '485', '525', '465'],
+            ans: 0,
+            exp: '820 - 345 = 475.'
+          },
+          {
+            id: 'mtk-12', tpId: 'MTK-TP3', bab: 'Bab 2',
+            q: 'Di perpustakaan sekolah terdapat 350 buku cerita. Hari ini datang lagi 185 buku baru, lalu 90 buku dipinjam siswa. Berapa sisa buku di rak sekarang?',
+            options: ['445 buku', '435 buku', '535 buku', '260 buku'],
+            ans: 0,
+            exp: '350 + 185 = 535; kemudian 535 - 90 = 445 buku.'
+          },
+          {
+            id: 'mtk-13', tpId: 'MTK-TP3', bab: 'Bab 2',
+            q: 'Ibu membeli 240 butir telur. Sebanyak 65 butir digunakan membuat kue. Sisa telur ibu adalah...',
+            options: ['175 butir', '185 butir', '165 butir', '305 butir'],
+            ans: 0,
+            exp: '240 - 65 = 175 butir.'
+          },
+          // TP 4 (4 soal)
+          {
+            id: 'mtk-14', tpId: 'MTK-TP4', bab: 'Bab 2',
+            q: 'Bentuk penjumlahan berulang dari 6 × 4 adalah...',
+            options: ['4 + 4 + 4 + 4 + 4 + 4', '6 + 6 + 6 + 6 + 6 + 6', '6 + 4', '4 × 6 + 4'],
+            ans: 0,
+            exp: '6 × 4 artinya ada 6 kelompok yang masing-masing berisi 4 (4 sebanyak 6 kali).'
+          },
+          {
+            id: 'mtk-15', tpId: 'MTK-TP4', bab: 'Bab 2',
+            q: 'Hasil dari 14 × 5 adalah...',
+            options: ['70', '60', '75', '65'],
+            ans: 0,
+            exp: '14 × 5 = (10 × 5) + (4 × 5) = 50 + 20 = 70.'
+          },
+          {
+            id: 'mtk-16', tpId: 'MTK-TP4', bab: 'Bab 2',
+            q: 'Dara menyusun 8 kotak pensil. Setiap kotak berisi 9 pensil. Berapa jumlah seluruh pensil Dara?',
+            options: ['72 pensil', '64 pensil', '81 pensil', '17 pensil'],
+            ans: 0,
+            exp: '8 × 9 = 72 pensil.'
+          },
+          {
+            id: 'mtk-17', tpId: 'MTK-TP4', bab: 'Bab 2',
+            q: 'Hasil dari 25 × 4 adalah...',
+            options: ['100', '90', '80', '125'],
+            ans: 0,
+            exp: '25 × 4 = 100.'
+          },
+          // TP 5 (4 soal)
+          {
+            id: 'mtk-18', tpId: 'MTK-TP5', bab: 'Bab 2',
+            q: 'Hasil dari 84 : 4 adalah...',
+            options: ['21', '22', '24', '18'],
+            ans: 0,
+            exp: '84 : 4 = 21 karena 21 × 4 = 84.'
+          },
+          {
+            id: 'mtk-19', tpId: 'MTK-TP5', bab: 'Bab 2',
+            q: 'Sebanyak 96 kelereng dibagikan sama rata kepada 6 anak. Setiap anak memperoleh ... kelereng.',
+            options: ['16 kelereng', '14 kelereng', '18 kelereng', '12 kelereng'],
+            ans: 0,
+            exp: '96 : 6 = 16 kelereng.'
+          },
+          {
+            id: 'mtk-20', tpId: 'MTK-TP5', bab: 'Bab 2',
+            q: 'Hasil dari 75 : 5 adalah...',
+            options: ['15', '12', '25', '18'],
+            ans: 0,
+            exp: '75 : 5 = 15.'
+          },
+          {
+            id: 'mtk-21', tpId: 'MTK-TP5', bab: 'Bab 2',
+            q: 'Terdapat 63 buah jeruk yang akan dimasukkan ke dalam 7 keranjang sama banyak. Isi tiap keranjang adalah...',
+            options: ['9 jeruk', '8 jeruk', '7 jeruk', '10 jeruk'],
+            ans: 0,
+            exp: '63 : 7 = 9 jeruk.'
+          },
+          // TP 6 (4 soal)
+          {
+            id: 'mtk-22', tpId: 'MTK-TP6', bab: 'Bab 3',
+            q: 'Faktor dari bilangan 12 adalah...',
+            options: ['1, 2, 3, 4, 6, dan 12', '12, 24, 36, 48', '2, 5, 7, 11', '1, 5, 7, 12'],
+            ans: 0,
+            exp: 'Bilangan yang dapat membagi habis 12 adalah 1, 2, 3, 4, 6, dan 12.'
+          },
+          {
+            id: 'mtk-23', tpId: 'MTK-TP6', bab: 'Bab 3',
+            q: 'Empat kelipatan pertama dari bilangan 7 adalah...',
+            options: ['7, 14, 21, 28', '1, 7, 14, 21', '7, 12, 17, 22', '14, 21, 28, 30'],
+            ans: 0,
+            exp: 'Kelipatan 7: 7×1=7, 7×2=14, 7×3=21, 7×4=28.'
+          },
+          {
+            id: 'mtk-24', tpId: 'MTK-TP6', bab: 'Bab 3',
+            q: 'Bilangan berikut yang merupakan kelipatan dari 8 adalah...',
+            options: ['48', '36', '42', '54'],
+            ans: 0,
+            exp: '48 merupakan kelipatan 8 karena 8 × 6 = 48.'
+          },
+          {
+            id: 'mtk-25', tpId: 'MTK-TP6', bab: 'Bab 3',
+            q: 'Bilangan berikut yang merupakan faktor dari 20 adalah...',
+            options: ['5', '6', '8', '9'],
+            ans: 0,
+            exp: '5 adalah faktor dari 20 karena 20 : 5 = 4 (habis dibagi).'
+          }
+        ]
+      },
+
+      pancasila: {
+        id: 'pancasila',
+        name: 'Pendidikan Pancasila',
+        fullName: 'Pendidikan Pancasila',
+        scopeLabel: 'Bab 1 – Bab 2 (ATP TP 1–4)',
+        badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+        gradient: 'from-rose-600 via-red-600 to-amber-600',
+        tps: [
+          {
+            id: 'PKN-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Keberagaman Budaya Indonesia',
+            desc: 'Membedakan keberagaman budaya (bahasa, makanan khas, pakaian adat, alat musik, rumah adat) dari berbagai suku (C4).'
+          },
+          {
+            id: 'PKN-TP2',
+            bab: 'Bab 1',
+            label: 'TP 2 (Bab 1): Sikap Menghargai Perbedaan Identitas',
+            desc: 'Menentukan sikap tepat menghargai identitas diri, keluarga, dan teman berdasarkan budaya, suku, bahasa, dan agama (C3).'
+          },
+          {
+            id: 'PKN-TP3',
+            bab: 'Bab 2',
+            label: 'TP 3 (Bab 2): Perangkat Desa/Kelurahan & Kenampakan Lingkungan',
+            desc: 'Menjelaskan perangkat desa/kelurahan dan mengelompokkan lingkungan alami serta buatan (C2).'
+          },
+          {
+            id: 'PKN-TP4',
+            bab: 'Bab 2',
+            label: 'TP 4 (Bab 2): Aturan Tempat Umum, Hak & Kewajiban',
+            desc: 'Menyebutkan aturan tempat umum serta menjelaskan dan menerapkan hak dan kewajiban di rumah dan sekolah (C3).'
+          }
+        ],
+        questions: [
+          // TP 1 (7 soal)
+          {
+            id: 'pkn-1', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Rumah adat Tongkonan berasal dari daerah...',
+            options: ['Sulawesi Selatan (Toraja)', 'Sumatera Barat', 'Kalimantan Tengah', 'Papua'],
+            ans: 0,
+            exp: 'Rumah adat Tongkonan merupakan ciri khas budaya masyarakat Toraja, Sulawesi Selatan.'
+          },
+          {
+            id: 'pkn-2', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Alat musik petik tradisional Sasando berasal dari provinsi...',
+            options: ['Nusa Tenggara Timur', 'Jawa Barat', 'Aceh', 'Bali'],
+            ans: 0,
+            exp: 'Sasando adalah alat musik tradisional petik dari Pulau Rote, Nusa Tenggara Timur.'
+          },
+          {
+            id: 'pkn-3', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Makanan khas rendang dan rumah adat Gadang berasal dari suku...',
+            options: ['Minangkabau (Sumatera Barat)', 'Sunda', 'Bugis', 'Dayak'],
+            ans: 0,
+            exp: 'Rendang dan Rumah Gadang adalah kekayaan budaya suku Minangkabau di Sumatera Barat.'
+          },
+          {
+            id: 'pkn-4', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Alat musik tradisional angklung yang dimainkan dengan cara digoyangkan berasal dari...',
+            options: ['Jawa Barat', 'Maluku', 'Sumatera Utara', 'Gorontalo'],
+            ans: 0,
+            exp: 'Angklung terbuat dari bambu dan merupakan alat musik tradisional khas Jawa Barat.'
+          },
+          {
+            id: 'pkn-5', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Pakaian adat Ulos merupakan warisan budaya dari masyarakat...',
+            options: ['Batak (Sumatera Utara)', 'Betawi', 'Madura', 'Banjar'],
+            ans: 0,
+            exp: 'Kain dan pakaian adat Ulos identik dengan budaya masyarakat Batak.'
+          },
+          {
+            id: 'pkn-6', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Semboyan bangsa Indonesia yang menggambarkan persatuan di tengah keberagaman suku, bahasa, dan budaya adalah...',
+            options: ['Bhinneka Tunggal Ika', 'Tut Wuri Handayani', 'Gemah Ripah Loh Jinawi', 'Ing Ngarsa Sung Tulada'],
+            ans: 0,
+            exp: 'Bhinneka Tunggal Ika bermakna berbeda-beda tetapi tetap satu jua.'
+          },
+          {
+            id: 'pkn-7', tpId: 'PKN-TP1', bab: 'Bab 1',
+            q: 'Manakah pasangan budaya daerah berikut yang tepat?',
+            options: ['Kolintang – Sulawesi Utara', 'Gamelan – Papua', 'Tifa – Jawa Tengah', 'Papeda – Bali'],
+            ans: 0,
+            exp: 'Kolintang adalah alat musik pukul kayu khas Minahasa, Sulawesi Utara.'
+          },
+          // TP 2 (6 soal)
+          {
+            id: 'pkn-8', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Di kelas ada teman baru yang logat bahasanya berbeda dengan kita. Sikap yang tepat adalah...',
+            options: ['Mendengarkan dengan ramah dan tetap berteman baik', 'Mengejek cara bicaranya di depan teman-teman', 'Menjauhinya karena berbeda asal daerah', 'Memaksanya mengganti logat bahasanya'],
+            ans: 0,
+            exp: 'Menghargai perbedaan bahasa dan asal daerah mencerminkan sikap toleransi dan persatuan.'
+          },
+          {
+            id: 'pkn-9', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Ketika teman berbeda agama sedang menjalankan ibadah, tindakan kita sebaiknya...',
+            options: ['Menjaga ketenangan dan menghormati waktu ibadahnya', 'Mengajak bermain keras di dekat tempat ibadah', 'Melarangnya beribadah', 'Menertawakan cara ibadahnya'],
+            ans: 0,
+            exp: 'Menghormati teman yang beribadah adalah wujud sikap menghargai perbedaan keyakinan.'
+          },
+          {
+            id: 'pkn-10', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Mengapa menghargai keberagaman budaya di lingkungan sekolah sangat penting?',
+            options: ['Agar tercipta kerukunan, saling menghormati, dan persatuan', 'Supaya semua orang memiliki budaya yang seragam', 'Agar tidak ada kerja kelompok', 'Supaya kita hanya berteman dengan satu suku'],
+            ans: 0,
+            exp: 'Sikap saling menghargai keberagaman menjaga kerukunan dan mempererat persatuan.'
+          },
+          {
+            id: 'pkn-11', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Saat pentas seni budaya daerah di sekolah, kita melihat tarian dari suku lain. Sikap terbaik kita adalah...',
+            options: ['Menyaksikan dengan antusias dan memberi tepuk tangan penghargaan', 'Mengobrol gaduh sepanjang pertunjukan', 'Menganggap tarian daerah lain kurang menarik', 'Keluar kelas tanpa izin'],
+            ans: 0,
+            exp: 'Mengapresiasi pertunjukan budaya daerah lain menumbuhkan rasa bangga dan cinta tanah air.'
+          },
+          {
+            id: 'pkn-12', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Dalam permainan kelompok, teman yang berasal dari suku berbeda mengusulkan ide yang bagus. Sikap kita adalah...',
+            options: ['Menerima dan mempertimbangkan idenya secara adil', 'Menolaknya karena berbeda suku', 'Mengabaikan pendapatnya', 'Memaksakan ide sendiri tanpa diskusi'],
+            ans: 0,
+            exp: 'Kerja sama yang baik mengutamakan musyawarah dan menghargai setiap anggota tanpa membeda-bedakan.'
+          },
+          {
+            id: 'pkn-13', tpId: 'PKN-TP2', bab: 'Bab 1',
+            q: 'Contoh sikap menghargai perbedaan makanan khas keluarga teman adalah...',
+            options: ['Tidak mencela makanan bekal teman meskipun rasanya berbeda', 'Menyuruh teman membuang bekalnya', 'Mengatakan makanan tradisional itu aneh', 'Hanya mau duduk dengan yang membawa makanan sama'],
+            ans: 0,
+            exp: 'Setiap daerah memiliki cita rasa kuliner khas yang patut dihormati.'
+          },
+          // TP 3 (6 soal)
+          {
+            id: 'pkn-14', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Pemimpin pemerintahan di tingkat desa disebut Kepala Desa, sedangkan di tingkat kelurahan dipimpin oleh...',
+            options: ['Lurah', 'Gubernur', 'Bupati', 'Camat'],
+            ans: 0,
+            exp: 'Kelurahan dipimpin oleh seorang Lurah yang dibantu perangkat kelurahan.'
+          },
+          {
+            id: 'pkn-15', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Salah satu tugas perangkat desa/kelurahan dalam pelayanan masyarakat adalah...',
+            options: ['Membantu administrasi kependudukan dan ketertiban warga', 'Mengatur jadwal pelajaran sekolah', 'Mengadili perkara di pengadilan tinggi', 'Mencetak mata uang negara'],
+            ans: 0,
+            exp: 'Perangkat desa/kelurahan melayani administrasi warga, pendataan, dan ketertiban lingkungan.'
+          },
+          {
+            id: 'pkn-16', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Kenampakan lingkungan di sekitar tempat tinggal yang termasuk lingkungan buatan adalah...',
+            options: ['Jembatan, waduk, dan taman kota', 'Gunung berapi, sungai alami, dan hutan', 'Laut lepas dan tebing karang alami', 'Padang rumput alami'],
+            ans: 0,
+            exp: 'Lingkungan buatan dibuat oleh manusia untuk memenuhi kebutuhan, seperti jembatan, waduk, dan jalan.'
+          },
+          {
+            id: 'pkn-17', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Ciri utama dari lingkungan alami adalah...',
+            options: ['Terbentuk secara alami oleh proses alam tanpa dibuat manusia', 'Selalu menggunakan beton dan aspal', 'Hanya ada di dalam gedung', 'Dibangun menggunakan alat berat'],
+            ans: 0,
+            exp: 'Lingkungan alami terbentuk oleh peristiwa alam, seperti sungai, danau, bukit, dan pantai.'
+          },
+          {
+            id: 'pkn-18', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Urutan wilayah pemerintahan dari yang paling kecil hingga ke atas yang tepat adalah...',
+            options: ['RT → RW → Desa/Kelurahan → Kecamatan', 'Kecamatan → Desa/Kelurahan → RW → RT', 'Desa → RT → Kecamatan → RW', 'RW → RT → Kecamatan → Desa'],
+            ans: 0,
+            exp: 'Susunannya: RT (Rukun Tetangga), RW (Rukun Warga), Desa/Kelurahan, lalu Kecamatan.'
+          },
+          {
+            id: 'pkn-19', tpId: 'PKN-TP3', bab: 'Bab 2',
+            q: 'Jika warga ingin mengurus surat keterangan domisili atau pengantar administrasi tingkat dasar, mereka menghubungi pengurus...',
+            options: ['RT/RW dan kantor desa/kelurahan', 'Kantor pos saja', 'Puskesmas pembantu', 'Pemadam kebakaran'],
+            ans: 0,
+            exp: 'Pengurusan administrasi kewilayahan dasar dimulai dari RT/RW hingga kantor desa atau kelurahan.'
+          },
+          // TP 4 (6 soal)
+          {
+            id: 'pkn-20', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Aturan yang sebaiknya kita patuhi saat berada di tempat ibadah adalah...',
+            options: ['Berpakaian sopan, berbicara pelan, dan menjaga kebersihan', 'Berlari-lari dan bermain bola di dalam ruang ibadah', 'Membuang bungkus makanan sembarangan', 'Membunyikan klakson di halaman'],
+            ans: 0,
+            exp: 'Di tempat ibadah kita wajib menjaga ketenangan, kesopanan, dan kebersihan.'
+          },
+          {
+            id: 'pkn-21', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Di jalan raya, aturan keselamatan yang harus dilakukan saat menyeberang jalan adalah...',
+            options: ['Menyeberang di zebra cross atau jembatan penyeberangan dan menengok kanan-kiri', 'Berlari tiba-tiba tanpa melihat kendaraan', 'Bermain layangan di tengah jalan raya', 'Mengabaikan lampu lalu lintas'],
+            ans: 0,
+            exp: 'Menyeberang di tempat yang aman dan memperhatikan arus lalu lintas menjaga keselamatan diri dan pengguna jalan lain.'
+          },
+          {
+            id: 'pkn-22', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Segala sesuatu yang mutlak menjadi milik kita dan berhak kita terima disebut...',
+            options: ['Hak', 'Kewajiban', 'Sanksi', 'Pelanggaran'],
+            ans: 0,
+            exp: 'Hak adalah sesuatu yang layak atau patut kita dapatkan/terima.'
+          },
+          {
+            id: 'pkn-23', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Contoh kewajiban seorang anak di rumah adalah...',
+            options: ['Merapikan tempat tidur dan membantu pekerjaan rumah sesuai kemampuan', 'Mendapatkan uang saku tanpa mau belajar', 'Menonton televisi sepanjang malam', 'Menyuruh orang tua membereskan mainan'],
+            ans: 0,
+            exp: 'Kewajiban adalah sesuatu yang harus dilaksanakan dengan penuh tanggung jawab, seperti merapikan kamar dan membantu orang tua.'
+          },
+          {
+            id: 'pkn-24', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Contoh hak siswa di lingkungan sekolah adalah...',
+            options: ['Mendapatkan pengajaran dan bimbingan dari guru serta menggunakan fasilitas belajar dengan baik', 'Mencoret-coret meja kelas', 'Datang terlambat setiap hari', 'Tidak mengerjakan tugas piket'],
+            ans: 0,
+            exp: 'Siswa berhak memperoleh pembelajaran, bimbingan, dan lingkungan belajar yang aman dan nyaman.'
+          },
+          {
+            id: 'pkn-25', tpId: 'PKN-TP4', bab: 'Bab 2',
+            q: 'Hubungan yang tepat antara hak dan kewajiban dalam kehidupan sehari-hari adalah...',
+            options: ['Kita melaksanakan kewajiban terlebih dahulu dengan penuh tanggung jawab, barulah menuntut hak', 'Kita menuntut hak saja tanpa peduli kewajiban', 'Kewajiban hanya milik orang dewasa', 'Hak tidak perlu disertai tanggung jawab'],
+            ans: 0,
+            exp: 'Hak dan kewajiban harus dijalankan secara seimbang dan bertanggung jawab.'
+          }
+        ]
+      },
+
+      seni: {
+        id: 'seni',
+        name: 'Seni Rupa',
+        fullName: 'Seni Rupa',
+        scopeLabel: 'Bab 1 – Bab 3 (ATP TP 1–3)',
+        badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+        gradient: 'from-amber-500 via-orange-500 to-rose-500',
+        tps: [
+          {
+            id: 'SENI-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Sketsa Pakaian Formal, Kasual & Impian',
+            desc: 'Membuat/merancang sketsa pakaian formal, kasual, dan impian (cosplay hewan/tumbuhan) secara kreatif (C6).'
+          },
+          {
+            id: 'SENI-TP2',
+            bab: 'Bab 2',
+            label: 'TP 2 (Bab 2): Unsur Rupa & Karya 2D / 3D',
+            desc: 'Menjelaskan unsur rupa dan mengklasifikasikan karya seni 2 dimensi serta 3 dimensi berdasarkan karakteristiknya (C2).'
+          },
+          {
+            id: 'SENI-TP3',
+            bab: 'Bab 3',
+            label: 'TP 3 (Bab 3): Alat, Bahan & Prosedur Berkarya',
+            desc: 'Menjelaskan karakteristik alat dan bahan di sekitar serta prosedur penggunaannya saat berkarya (C3).'
+          }
+        ],
+        questions: [
+          // TP 1 (8 soal)
+          {
+            id: 'seni-1', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Pakaian yang dirancang dan digunakan untuk acara resmi seperti upacara bendera atau wisuda termasuk jenis pakaian...',
+            options: ['Formal', 'Kasual santai di rumah', 'Tidur malam', 'Renang'],
+            ans: 0,
+            exp: 'Pakaian formal digunakan untuk suasana atau acara resmi.'
+          },
+          {
+            id: 'seni-2', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Kaus oblong dan celana pendek yang nyaman dipakai saat bermain bersama teman di sore hari termasuk pakaian...',
+            options: ['Kasual', 'Seragam upacara resmi', 'Jas pengantin resmi', 'Pakaian dinas upacara'],
+            ans: 0,
+            exp: 'Pakaian kasual bersifat santai, nyaman, dan cocok untuk aktivitas sehari-hari.'
+          },
+          {
+            id: 'seni-3', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Saat membuat sketsa kostum impian bertema "hewan kupu-kupu", unsur yang dapat kita tampilkan secara kreatif adalah...',
+            options: ['Sayap berpola warna-warni dan antena hias', 'Baju zirah besi berat', 'Pakaian jas hujan hitam polos saja', 'Seragam satpam'],
+            ans: 0,
+            exp: 'Kostum impian/cosplay hewan memanfaatkan ciri khas bentuk, warna, atau motif hewan secara imajinatif.'
+          },
+          {
+            id: 'seni-4', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Langkah awal yang baik saat membuat sketsa rancangan pakaian di kertas gambar adalah...',
+            options: ['Membuat garis tipis rancangan bentuk dan proporsi pakaian terlebih dahulu', 'Langsung menebalkan dengan spidol permanen tanpa pola', 'Menggunting kertas sebelum menggambar', 'Menutup seluruh kertas dengan cat gelap'],
+            ans: 0,
+            exp: 'Sketsa awal sebaiknya digambar tipis agar mudah diperbaiki sebelum ditebalkan dan diwarnai.'
+          },
+          {
+            id: 'seni-5', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Jika kita membuat sketsa pakaian impian bertema "bunga matahari", warna dominan yang selaras dengan tema tersebut adalah...',
+            options: ['Kuning, cokelat, dan hijau daun', 'Hitam kelam dan abu-abu tua saja', 'Putih polos tanpa warna', 'Abu-abu besi'],
+            ans: 0,
+            exp: 'Bunga matahari identik dengan kelopak kuning cerah, bagian tengah cokelat, serta daun hijau.'
+          },
+          {
+            id: 'seni-6', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Apa fungsi membuat sketsa terlebih dahulu sebelum mewarnai desain pakaian?',
+            options: ['Merencanakan bentuk, model, dan detail pakaian agar hasilnya terarah', 'Menghabiskan pensil', 'Membuat kertas menjadi robek', 'Menghindari penggunaan warna'],
+            ans: 0,
+            exp: 'Sketsa membantu merancang ide bentuk dan detail karya sebelum proses penyelesaian.'
+          },
+          {
+            id: 'seni-7', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Dalam merancang pakaian, pemilihan bahan yang nyaman dan sesuai cuaca menunjukkan sikap...',
+            options: ['Kreatif dan bertanggung jawab', 'Sembarangan tanpa memikirkan fungsi', 'Tidak peduli kenyamanan pemakai', 'Meniru tanpa usaha'],
+            ans: 0,
+            exp: 'Karya seni rupa yang baik memperhatikan keindahan sekaligus fungsi dan kenyamanan.'
+          },
+          {
+            id: 'seni-8', tpId: 'SENI-TP1', bab: 'Bab 1',
+            q: 'Pakaian kasual umumnya dirancang dengan mengutamakan...',
+            options: ['Kenyamanan dan kebebasan bergerak', 'Kerumitan kancing dan rantai logam', 'Bahan yang kaku dan panas', 'Aturan acara kenegaraan'],
+            ans: 0,
+            exp: 'Pakaian kasual dibuat agar nyaman dan leluasa digunakan untuk aktivitas santai.'
+          },
+          // TP 2 (9 soal)
+          {
+            id: 'seni-9', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Perbedaan utama antara karya seni dua dimensi (2D) dan tiga dimensi (3D) adalah...',
+            options: ['Karya 2D memiliki panjang dan lebar (datar), sedangkan karya 3D memiliki volume (panjang, lebar, tinggi)', 'Karya 2D selalu terbuat dari tanah liat, sedangkan 3D selalu dari kertas', 'Karya 3D tidak dapat dilihat dari depan', 'Karya 2D selalu memiliki ketebalan seperti patung'],
+            ans: 0,
+            exp: 'Karya 2D bersifat datar (panjang × lebar), sedangkan karya 3D memiliki ruang/volume sehingga bisa dilihat dari berbagai arah.'
+          },
+          {
+            id: 'seni-10', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Contoh karya seni rupa dua dimensi (2D) adalah...',
+            options: ['Lukisan dan gambar ilustrasi di kertas', 'Patung tanah liat', 'Guci keramik', 'Topeng kayu bervolume'],
+            ans: 0,
+            exp: 'Lukisan dan gambar pada bidang datar merupakan contoh karya seni dua dimensi.'
+          },
+          {
+            id: 'seni-11', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Contoh karya seni rupa tiga dimensi (3D) adalah...',
+            options: ['Patung dan vas bunga bervolume', 'Poster di dinding', 'Lukisan cat air di buku gambar', 'Foto datar'],
+            ans: 0,
+            exp: 'Patung dan vas bunga memiliki volume (panjang, lebar, tinggi) sehingga termasuk karya 3 dimensi.'
+          },
+          {
+            id: 'seni-12', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Unsur seni rupa yang terbentuk dari gabungan titik-titik yang memanjang (seperti lurus, lengkung, zigzag, bergelombang) disebut...',
+            options: ['Garis', 'Warna', 'Tekstur', 'Bidang'],
+            ans: 0,
+            exp: 'Garis adalah goresan atau batas limit dari suatu benda, bidang, ruang, atau warna.'
+          },
+          {
+            id: 'seni-13', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Kesan permukaan suatu benda ketika diraba atau dilihat (seperti kasar, halus, licin, bergerigi) disebut...',
+            options: ['Tekstur', 'Bentuk', 'Proporsi', 'Skala'],
+            ans: 0,
+            exp: 'Tekstur menunjukkan sifat permukaan suatu benda, baik nyata maupun semu.'
+          },
+          {
+            id: 'seni-14', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Warna merah, kuning, dan biru dalam seni rupa dikenal sebagai warna...',
+            options: ['Primer (pokok)', 'Netral', 'Gelap saja', 'Monokrom'],
+            ans: 0,
+            exp: 'Merah, kuning, dan biru adalah warna primer yang menjadi dasar pencampuran warna lain.'
+          },
+          {
+            id: 'seni-15', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Jika warna kuning dan biru dicampurkan, akan menghasilkan warna...',
+            options: ['Hijau', 'Ungu', 'Jingga', 'Cokelat tua'],
+            ans: 0,
+            exp: 'Campuran warna kuning dan biru menghasilkan warna sekunder hijau.'
+          },
+          {
+            id: 'seni-16', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Bangun datar tertutup yang dibatasi garis-garis (seperti lingkaran, segitiga, persegi) dalam unsur rupa disebut...',
+            options: ['Bidang', 'Suara', 'Irama', 'Tempo'],
+            ans: 0,
+            exp: 'Bidang adalah area datar yang terbentuk dari pertemuan garis-garis.'
+          },
+          {
+            id: 'seni-17', tpId: 'SENI-TP2', bab: 'Bab 2',
+            q: 'Benda yang memiliki volume dan dapat dinikmati keindahannya dari segala arah merupakan ciri karya...',
+            options: ['Tiga dimensi', 'Dua dimensi', 'Satu titik', 'Garis lurus saja'],
+            ans: 0,
+            exp: 'Ciri utama karya 3 dimensi adalah memiliki volume/kedalaman dan dapat diamati dari berbagai sisi.'
+          },
+          // TP 3 (8 soal)
+          {
+            id: 'seni-18', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Alat yang digunakan untuk memotong kertas atau karton dengan hati-hati adalah...',
+            options: ['Gunting', 'Penggaris', 'Penghapus', 'Kuas cat'],
+            ans: 0,
+            exp: 'Gunting digunakan untuk memotong bahan seperti kertas atau karton sesuai pola.'
+          },
+          {
+            id: 'seni-19', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Bahan alam di sekitar yang mudah dibentuk menjadi karya tiga dimensi seperti celengan atau miniatur adalah...',
+            options: ['Tanah liat', 'Kaca jendela', 'Besi baja cair', 'Plastik keras tanpa pemanas'],
+            ans: 0,
+            exp: 'Tanah liat bersifat plastis (mudah dibentuk) saat basah sehingga cocok untuk karya 3 dimensi.'
+          },
+          {
+            id: 'seni-20', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Prosedur keselamatan yang benar saat menggunakan gunting atau cutter adalah...',
+            options: ['Memegang bagian pegangan, memotong menjauhi tubuh, dan merapikannya setelah dipakai', 'Mengayun-ayunkannya ke arah teman', 'Membiarkannya terbuka di atas kursi', 'Memakainya untuk mencungkil benda keras'],
+            ans: 0,
+            exp: 'Menggunakan alat tajam dengan hati-hati dan menyimpannya kembali menjaga keselamatan diri dan orang lain.'
+          },
+          {
+            id: 'seni-21', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Setelah selesai menggunakan cat air dan kuas, langkah prosedur yang tepat adalah...',
+            options: ['Mencuci kuas hingga bersih dan mengeringkannya agar bulunya tidak rusak', 'Membiarkan cat mengering mengeras di bulu kuas', 'Membuang kuas ke tempat sampah', 'Merendam kuas di air panas mendidih selamanya'],
+            ans: 0,
+            exp: 'Membersihkan kuas segera setelah dipakai menjaga kelenturan bulu dan keawetan alat.'
+          },
+          {
+            id: 'seni-22', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Kertas karton bekas kemasan makanan atau kardus bekas dapat dimanfaatkan kembali sebagai bahan berkarya. Sikap ini disebut...',
+            options: ['Pemanfaatan bahan bekas / ramah lingkungan', 'Pemborosan bahan', 'Mengabaikan kebersihan', 'Menyia-nyiakan alat'],
+            ans: 0,
+            exp: 'Memanfaatkan bahan bekas membantu mengurangi sampah sekaligus melatih kreativitas.'
+          },
+          {
+            id: 'seni-23', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Karakteristik krayon dibandingkan cat air adalah...',
+            options: ['Berbahan dasar lilin/minyak dan dapat langsung digoreskan tanpa air', 'Selalu encer seperti tinta', 'Harus diseduh dengan gula', 'Tidak dapat menempel di kertas'],
+            ans: 0,
+            exp: 'Krayon berbahan dasar lilin/pigmen padat sehingga bisa langsung digunakan tanpa air.'
+          },
+          {
+            id: 'seni-24', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Sebelum menempelkan potongan kertas warna menggunakan lem, sebaiknya kita...',
+            options: ['Menata posisi potongan terlebih dahulu agar komposisinya rapi', 'Menumpuk lem sebanyak-banyaknya di satu titik saja', 'Meremas kertas hingga sobek', 'Menempelkan tanpa melihat arah gambar'],
+            ans: 0,
+            exp: 'Menata komposisi sebelum mengelem membuat hasil tempelan lebih rapi dan seimbang.'
+          },
+          {
+            id: 'seni-25', tpId: 'SENI-TP3', bab: 'Bab 3',
+            q: 'Setelah kegiatan berkarya seni rupa selesai dilakukan, tanggung jawab kita terhadap area kerja adalah...',
+            options: ['Membersihkan sisa potongan dan merapikan alat/bahan ke tempatnya', 'Meninggalkan meja penuh sampah dan lem', 'Menyembunyikan sisa bahan di bawah meja', 'Meminta petugas kebersihan saja tanpa ikut merapikan'],
+            ans: 0,
+            exp: 'Merapikan kembali area kerja dan alat merupakan bagian penting dari prosedur berkarya.'
+          }
+        ]
+      },
+
+      pjok: {
+        id: 'pjok',
+        name: 'PJOK',
+        fullName: 'Pendidikan Jasmani, Olahraga, dan Kesehatan',
+        scopeLabel: 'Bab 1 – Bab 3 (ATP TP 1–3)',
+        badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+        gradient: 'from-sky-600 via-cyan-600 to-teal-600',
+        tps: [
+          {
+            id: 'PJOK-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Gerak Lokomotor, Non-Lokomotor, Manipulatif & Air',
+            desc: 'Menerapkan konsep gerak dan variasi gerak dasar lokomotor, non-lokomotor, manipulatif, serta aktivitas air (C3).'
+          },
+          {
+            id: 'PJOK-TP2',
+            bab: 'Bab 2',
+            label: 'TP 2 (Bab 2): Permainan Invasi, Net, Lapangan, Target & Fair Play',
+            desc: 'Menganalisis dan menerapkan variasi gerak serta strategi sederhana dalam berbagai permainan dengan fair play (C4).'
+          },
+          {
+            id: 'PJOK-TP3',
+            bab: 'Bab 3',
+            label: 'TP 3 (Bab 3): Gerak Berirama, Senam Lantai & Pencak Silat',
+            desc: 'Merangkai kombinasi gerak berirama, keseimbangan/lompat kangkang, serta kuda-kuda dan serangan pencak silat (C3).'
+          }
+        ],
+        questions: [
+          // TP 1 (9 soal)
+          {
+            id: 'pjok-1', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Gerak dasar yang ditandai dengan berpindahnya tubuh dari satu tempat ke tempat lain (seperti berjalan, berlari, melompat) disebut gerak...',
+            options: ['Lokomotor', 'Non-lokomotor', 'Manipulatif', 'Statis'],
+            ans: 0,
+            exp: 'Gerak lokomotor adalah gerak berpindah tempat, seperti berjalan, berlari, dan melompat.'
+          },
+          {
+            id: 'pjok-2', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Gerak dasar yang dilakukan tanpa berpindah tempat (seperti meliukkan badan, menekuk lutut, mengayun lengan di tempat) disebut gerak...',
+            options: ['Non-lokomotor', 'Lokomotor', 'Manipulatif', 'Sprint'],
+            ans: 0,
+            exp: 'Gerak non-lokomotor adalah gerakan yang tidak memindahkan posisi tubuh dari tempatnya.'
+          },
+          {
+            id: 'pjok-3', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Melempar, menangkap, menendang, dan menggiring bola termasuk contoh variasi gerak dasar...',
+            options: ['Manipulatif', 'Non-lokomotor', 'Keseimbangan diam', 'Peregangan leher'],
+            ans: 0,
+            exp: 'Gerak manipulatif melibatkan penguasaan atau penggunaan objek/benda seperti bola atau simpai.'
+          },
+          {
+            id: 'pjok-4', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Sebelum melakukan aktivitas gerak di kolam renang, hal utama yang harus diperhatikan agar aman adalah...',
+            options: ['Pemanasan, mematuhi aturan kolam, dan tidak berlari di tepi kolam yang licin', 'Melompat ke bagian kolam yang dalam tanpa pengawasan', 'Mendorong teman ke air secara mendadak', 'Berlari kencang di lantai kolam yang basah'],
+            ans: 0,
+            exp: 'Keselamatan di air diawali dengan pemanasan, mengikuti aturan, dan beraktivitas sesuai kedalaman yang aman.'
+          },
+          {
+            id: 'pjok-5', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Contoh gerak non-lokomotor saat pemanasan di lapangan adalah...',
+            options: ['Memutar dan meliukkan badan di tempat', 'Berlari mengelilingi lapangan', 'Melompat melewati gawang', 'Berjalan cepat ke garis finis'],
+            ans: 0,
+            exp: 'Meliukkan badan di tempat tidak memindahkan posisi tubuh, sehingga termasuk gerak non-lokomotor.'
+          },
+          {
+            id: 'pjok-6', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Saat menangkap bola yang dilempar teman, pandangan mata sebaiknya tertuju pada...',
+            options: ['Arah datangnya bola', 'Arah penonton di kejauhan', 'Langit-langit', 'Sepatu sendiri'],
+            ans: 0,
+            exp: 'Memperhatikan arah datangnya bola membantu memperkirakan posisi tangkapan dengan tepat.'
+          },
+          {
+            id: 'pjok-7', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Gerak melompat dengan satu kaki lalu mendarat dengan dua kaki secara lentur termasuk variasi gerak...',
+            options: ['Lokomotor', 'Manipulatif', 'Non-lokomotor', 'Ritmik'],
+            ans: 0,
+            exp: 'Melompat memindahkan tubuh dari satu titik ke titik lain sehingga termasuk gerak lokomotor.'
+          },
+          {
+            id: 'pjok-8', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Menggelindingkan bola menggunakan kedua tangan ke arah sasaran termasuk gerak...',
+            options: ['Manipulatif', 'Non-lokomotor', 'Lokomotor murni', 'Relaksasi'],
+            ans: 0,
+            exp: 'Menggelindingkan bola menggunakan objek bola sehingga merupakan gerak manipulatif.'
+          },
+          {
+            id: 'pjok-9', tpId: 'PJOK-TP1', bab: 'Bab 1',
+            q: 'Latihan berjalan dan mengayunkan lengan di dalam air dangkal melatih...',
+            options: ['Pengenalan air dan keberanian bergerak di air', 'Kemampuan menyetir mobil', 'Kekuatan otot rahang', 'Keterampilan menjahit'],
+            ans: 0,
+            exp: 'Berjalan di air membantu menyesuaikan diri dengan tekanan air dan melatih koordinasi gerak.'
+          },
+          // TP 2 (8 soal)
+          {
+            id: 'pjok-10', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Permainan yang bertujuan menyerang wilayah lawan untuk mencetak angka sekaligus menjaga daerah sendiri (seperti sepak bola atau bola basket) termasuk permainan...',
+            options: ['Invasi', 'Target', 'Net', 'Senam irama'],
+            ans: 0,
+            exp: 'Permainan invasi melibatkan penguasaan ruang/wilayah lawan untuk mencetak skor dan bertahan.'
+          },
+          {
+            id: 'pjok-11', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Contoh permainan yang menggunakan net/jaring sebagai pemisah area bermain adalah...',
+            options: ['Bola voli atau bulu tangkis', 'Lompat tali perorangan', 'Lari estafet', 'Lempar gelang ke sasaran'],
+            ans: 0,
+            exp: 'Permainan net dimainkan dengan mengarahkan bola/kok melewati net ke area lawan, seperti bola voli dan bulu tangkis.'
+          },
+          {
+            id: 'pjok-12', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Permainan yang menekankan ketepatan mengarahkan objek ke sasaran tertentu (seperti melempar bola ke titik/pin sasaran) disebut permainan...',
+            options: ['Target', 'Invasi', 'Lari jarak jauh', 'Senam lantai'],
+            ans: 0,
+            exp: 'Permainan target berfokus pada ketepatan dan akurasi menuju sasaran.'
+          },
+          {
+            id: 'pjok-13', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Sikap sportif (fair play) saat bermain bersama teman ditunjukkan dengan cara...',
+            options: ['Menaati aturan permainan, mengakui kesalahan sendiri, dan menerima hasil dengan lapang dada', 'Berbuat curang agar tim cepat menang', 'Marah dan melempar bola saat kalah', 'Mengejek teman yang kurang mahir'],
+            ans: 0,
+            exp: 'Fair play berarti bermain jujur, menaati aturan, dan menghargai lawan maupun teman satu tim.'
+          },
+          {
+            id: 'pjok-14', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Dalam permainan kooperatif beregu, kunci keberhasilan tim adalah...',
+            options: ['Komunikasi, saling membantu, dan kerja sama antaranggota', 'Bermain sendiri tanpa memedulikan teman', 'Menyalahkan teman saat bola lepas', 'Mengabaikan instruksi aturan'],
+            ans: 0,
+            exp: 'Permainan kooperatif menekankan kerja sama dan saling mendukung untuk mencapai tujuan bersama.'
+          },
+          {
+            id: 'pjok-15', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Strategi sederhana saat tim berada pada posisi bertahan dalam permainan invasi adalah...',
+            options: ['Menjaga ruang kosong dan menghalangi serangan lawan sesuai aturan', 'Semua pemain meninggalkan area pertahanan', 'Duduk diam di pinggir lapangan', 'Memukul lawan'],
+            ans: 0,
+            exp: 'Bertahan dilakukan dengan menempati posisi yang tepat untuk menghambat laju serangan lawan secara sportif.'
+          },
+          {
+            id: 'pjok-16', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Permainan lapangan seperti kasti membutuhkan keterampilan memukul, berlari, dan menangkap bola. Ketika bola dipukul, pelari harus...',
+            options: ['Berlari menuju tiang hinggap sesuai aturan permainan', 'Berjalan mundur ke luar lapangan', 'Berhenti di tempat pemukul selamanya', 'Menghalangi penangkap dengan sengaja'],
+            ans: 0,
+            exp: 'Dalam permainan kasti, pemukul berlari menuju pos/tiang hinggap sesuai aturan.'
+          },
+          {
+            id: 'pjok-17', tpId: 'PJOK-TP2', bab: 'Bab 2',
+            q: 'Jika terjadi perbedaan pendapat saat bermain di halaman sekolah, cara terbaik menyelesaikannya adalah...',
+            options: ['Membicarakan dengan tenang dan kembali pada aturan yang disepakati', 'Berteriak dan mendorong teman', 'Merusak peralatan olahraga', 'Menghentikan permainan secara sepihak dengan marah'],
+            ans: 0,
+            exp: 'Menyelesaikan perselisihan dengan tenang dan jujur menjaga suasana bermain tetap aman dan menyenangkan.'
+          },
+          // TP 3 (8 soal)
+          {
+            id: 'pjok-18', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Aktivitas gerak berirama menekankan keserasian gerak langkah kaki dan ayunan lengan yang mengikuti...',
+            options: ['Irama, ketukan, atau musik', 'Kecepatan kendaraan', 'Arah angin saja', 'Tinggi tiang bendera'],
+            ans: 0,
+            exp: 'Gerak berirama menggabungkan langkah kaki dan ayunan lengan selaras dengan irama/ketukan.'
+          },
+          {
+            id: 'pjok-19', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Sikap kapal terbang merupakan salah satu latihan senam untuk melatih...',
+            options: ['Keseimbangan tubuh', 'Kecepatan melempar cakram', 'Kelenturan jari kaki saja', 'Ketahanan berenang jarak jauh'],
+            ans: 0,
+            exp: 'Sikap kapal terbang (bertumpu satu kaki sambil merentangkan lengan dan meluruskan satu kaki ke belakang) melatih keseimbangan.'
+          },
+          {
+            id: 'pjok-20', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Pada gerakan lompat kangkang di senam lantai, kedua kaki dibuka lebar ke samping saat...',
+            options: ['Melompati peti/rintangan dengan tumpuan kedua tangan', 'Sedang tidur terlentang', 'Duduk bersila di matras', 'Berjalan santai'],
+            ans: 0,
+            exp: 'Lompat kangkang dilakukan dengan menumpukan tangan pada peti/alat dan membuka kedua kaki ke samping saat melewati rintangan.'
+          },
+          {
+            id: 'pjok-21', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Dalam pencak silat, posisi kaki yang kokoh sebagai tumpuan tubuh untuk melakukan tangkisan atau serangan disebut...',
+            options: ['Kuda-kuda', 'Guling depan', 'Langkah dansa', 'Peregangan statis'],
+            ans: 0,
+            exp: 'Kuda-kuda adalah sikap menapakkan kaki yang kokoh untuk menjaga keseimbangan dan dasar gerak pencak silat.'
+          },
+          {
+            id: 'pjok-22', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Tujuan utama mempelajari seni bela diri pencak silat adalah...',
+            options: ['Membela diri secara terhormat, melatih kebugaran, dan melestarikan budaya bangsa', 'Menyakiti orang lain dan membalas dendam', 'Pamer kekuatan kepada yang lemah', 'Membuat keributan'],
+            ans: 0,
+            exp: 'Pencak silat menjunjung nilai luhur, pengendalian diri, kesehatan, dan pelestarian budaya.'
+          },
+          {
+            id: 'pjok-23', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Saat melakukan latihan senam lantai di sekolah, penggunaan matras berfungsi untuk...',
+            options: ['Mengurangi risiko benturan dan cedera saat mendarat atau berguling', 'Membuat lantai menjadi licin', 'Menghalangi pandangan guru', 'Mengganti sepatu olahraga'],
+            ans: 0,
+            exp: 'Matras memberikan bantalan empuk untuk keamanan saat melakukan gerakan senam lantai.'
+          },
+          {
+            id: 'pjok-24', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Kombinasi gerak langkah biasa dan ayunan satu lengan ke depan-belakang secara bergantian termasuk latihan...',
+            options: ['Gerak berirama', 'Lempar tangkap bola', 'Permainan invasi', 'Renang gaya dada'],
+            ans: 0,
+            exp: 'Perpaduan langkah kaki dan ayunan lengan mengikuti hitungan/irama merupakan gerak berirama.'
+          },
+          {
+            id: 'pjok-25', tpId: 'PJOK-TP3', bab: 'Bab 3',
+            q: 'Dalam pencak silat, gerakan pukulan dan tendangan dilakukan dengan...',
+            options: ['Terkoordinasi, terkendali, dan sikap tubuh yang mantap', 'Asal-asalan tanpa keseimbangan', 'Mata terpejam sambil berlari', 'Melanggar aturan keselamatan'],
+            ans: 0,
+            exp: 'Serangan pukulan atau tendangan dalam pencak silat memerlukan koordinasi, keseimbangan, dan kontrol diri.'
+          }
+        ]
+      },
+
+      bahasa: {
+        id: 'bahasa',
+        name: 'Bahasa Indonesia',
+        fullName: 'Bahasa Indonesia',
+        scopeLabel: 'Bab 1 – Bab 4 (ATP TP 1, 2, 3, 4, 5, 6, 11, 12)',
+        badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+        gradient: 'from-purple-600 via-indigo-600 to-blue-600',
+        tps: [
+          {
+            id: 'BIN-TP1',
+            bab: 'Bab 1',
+            label: 'TP 1 (Bab 1): Unsur & Amanat Teks Narasi',
+            desc: 'Menyebutkan tokoh, latar, watak, dan amanat serta menyimpulkan isi teks narasi yang dibacakan (C2).'
+          },
+          {
+            id: 'BIN-TP2',
+            bab: 'Bab 1',
+            label: 'TP 2 (Bab 1): Kalimat Transitif, Intransitif & Tanda Baca',
+            desc: 'Menerapkan ciri kalimat transitif dan intransitif serta huruf kapital dan tanda baca tepat (C3).'
+          },
+          {
+            id: 'BIN-TP3',
+            bab: 'Bab 1',
+            label: 'TP 3 (Bab 1): Makna Denotatif & Kamus',
+            desc: 'Menggunakan kata bermakna denotatif sesuai konteks dan kaidah kebahasaan (C3).'
+          },
+          {
+            id: 'BIN-TP4',
+            bab: 'Bab 2',
+            label: 'TP 4 (Bab 2): Makna Kata Baru & Homonim',
+            desc: 'Menjelaskan makna kata baru berdasarkan konteks kalimat termasuk kata bermakna ganda/homonim (C2).'
+          },
+          {
+            id: 'BIN-TP5',
+            bab: 'Bab 2',
+            label: 'TP 5 (Bab 2): Kata Dasar & Awalan me-',
+            desc: 'Menentukan kata dasar dan menggunakan awalan me- (termasuk peluluhan k, p, t, s) secara tepat (C3).'
+          },
+          {
+            id: 'BIN-TP6',
+            bab: 'Bab 2',
+            label: 'TP 6 (Bab 2): Kalimat Majemuk Setara',
+            desc: 'Menggunakan kata hubung (dan, tetapi, sehingga) untuk menyusun kalimat majemuk setara tepat (C3).'
+          },
+          {
+            id: 'BIN-TP11',
+            bab: 'Bab 4',
+            label: 'TP 11 (Bab 4): Wawancara & Majas Personifikasi',
+            desc: 'Menentukan cara melakukan wawancara santun serta memahami majas personifikasi (C2/C3).'
+          }
+        ],
+        questions: [
+          // BIN-TP1 (4 soal)
+          {
+            id: 'bin-1', tpId: 'BIN-TP1', bab: 'Bab 1',
+            q: 'Dalam cerita "Tak Muat Lagi", Lala menyadari bahwa baju biru polkadotnya sudah kekecilan karena...',
+            options: ['Tubuhnya sudah bertambah besar seiring usianya yang menginjak sepuluh tahun', 'Baju itu dicuci dengan air dingin', 'Kiki menyembunyikannya di lemari', 'Baju itu berwarna biru'],
+            ans: 0,
+            exp: 'Lala menyadari badannya sudah tumbuh besar sehingga baju hadiah ulang tahun kedelapan tidak muat lagi.'
+          },
+          {
+            id: 'bin-2', tpId: 'BIN-TP1', bab: 'Bab 1',
+            q: 'Amanat yang dapat kita petik dari cerita "Tak Muat Lagi" adalah...',
+            options: ['Kita perlu berbagi dengan adik dan menerima pertumbuhan diri dengan lapang dada', 'Barang lama tidak boleh diberikan kepada siapa pun', 'Marah kepada adik adalah cara terbaik menyelesaikan masalah', 'Pakaian sempit sebaiknya terus dipaksakan dipakai'],
+            ans: 0,
+            exp: 'Di akhir cerita, Lala mau memberikan baju yang sudah kekecilan kepada adiknya, Kiki, dengan rukun.'
+          },
+          {
+            id: 'bin-3', tpId: 'BIN-TP1', bab: 'Bab 1',
+            q: 'Ketakutan yang sangat berlebihan terhadap benda atau keadaan tertentu hingga membuat panik dan sulit mengendalikan diri disebut...',
+            options: ['Fobia', 'Hobi', 'Cita-cita', 'Kegemaran'],
+            ans: 0,
+            exp: 'Dalam Bab 1 dijelaskan bahwa ketakutan berlebihan yang menghambat aktivitas disebut fobia.'
+          },
+          {
+            id: 'bin-4', tpId: 'BIN-TP1', bab: 'Bab 1',
+            q: 'Jika teman mengalami gejala fobia, sikap yang tepat untuk membantunya agar tenang adalah...',
+            options: ['Menemaninya, menenangkan, dan menjauhkannya dari hal yang membuatnya takut', 'Menertawakan ketakutannya keras-keras', 'Memaksanya memegang benda yang ditakuti', 'Meninggalkannya sendirian'],
+            ans: 0,
+            exp: 'Membantu teman tetap tenang dan menjauhkannya dari pemicu rasa takut merupakan tindakan empatik.'
+          },
+          // BIN-TP2 (4 soal)
+          {
+            id: 'bin-5', tpId: 'BIN-TP2', bab: 'Bab 1',
+            q: 'Kalimat berikut yang merupakan kalimat transitif (memerlukan objek) adalah...',
+            options: ['Lani memetik jambu di kebun.', 'Lani menangis.', 'Adik tertidur pulas.', 'Burung-burung beterbangan.'],
+            ans: 0,
+            exp: '"Lani memetik jambu" memiliki Subjek (Lani), Predikat (memetik), dan Objek (jambu).'
+          },
+          {
+            id: 'bin-6', tpId: 'BIN-TP2', bab: 'Bab 1',
+            q: 'Kalimat berikut yang merupakan kalimat intransitif (tidak memerlukan objek) adalah...',
+            options: ['Kiki tersenyum senang.', 'Ibu menjahit baju sobek.', 'Ardi memberi makan kura-kura.', 'Tara menggambar pemandangan.'],
+            ans: 0,
+            exp: '"Kiki tersenyum senang" tidak memerlukan objek agar maknanya lengkap.'
+          },
+          {
+            id: 'bin-7', tpId: 'BIN-TP2', bab: 'Bab 1',
+            q: 'Penulisan huruf kapital dan tanda baca akhir kalimat berita yang tepat adalah...',
+            options: ['Bobi memelihara kura-kura di halaman rumah.', 'bobi memelihara kura-kura di halaman rumah', 'Bobi memelihara kura-kura di halaman rumah?', 'bobi memelihara kura-kura di halaman rumah!'],
+            ans: 0,
+            exp: 'Awal kalimat dan nama orang menggunakan huruf kapital, serta diakhiri tanda titik (.).'
+          },
+          {
+            id: 'bin-8', tpId: 'BIN-TP2', bab: 'Bab 1',
+            q: 'Kata yang menjadi objek pada kalimat "Kakak membaca buku cerita di teras" adalah...',
+            options: ['buku cerita', 'Kakak', 'membaca', 'di teras'],
+            ans: 0,
+            exp: 'Objek dikenai tindakan predikat (membaca apa? → buku cerita).'
+          },
+          // BIN-TP3 (3 soal)
+          {
+            id: 'bin-9', tpId: 'BIN-TP3', bab: 'Bab 1',
+            q: 'Makna denotatif adalah...',
+            options: ['Makna kata yang sebenarnya sesuai kamus', 'Makna kiasan yang dilebih-lebihkan', 'Arti rahasia yang hanya diketahui satu orang', 'Kata yang tidak memiliki arti'],
+            ans: 0,
+            exp: 'Makna denotatif adalah makna lugas atau sebenarnya sebagaimana tercantum dalam kamus (KBBI).'
+          },
+          {
+            id: 'bin-10', tpId: 'BIN-TP3', bab: 'Bab 1',
+            q: 'Dalam kamus cetak (KBBI), kata-kata disusun berdasarkan...',
+            options: ['Urutan abjad (alfabetis)', 'Ukuran panjang kata saja', 'Warna sampul buku', 'Tanggal terbit'],
+            ans: 0,
+            exp: 'Kamus disusun secara alfabetis (sesuai urutan abjad) untuk memudahkan pencarian kata.'
+          },
+          {
+            id: 'bin-11', tpId: 'BIN-TP3', bab: 'Bab 1',
+            q: 'Kalimat berikut yang menggunakan kata dengan makna denotatif (sebenarnya) adalah...',
+            options: ['Matahari terbit di sebelah timur pada pagi hari.', 'Wajahnya merah padam menahan malu.', 'Dia menjadi bintang kelas karena rajin.', 'Kakak banting tulang mencari nafkah.'],
+            ans: 0,
+            exp: '"Terbit" dan "timur" pada kalimat tersebut digunakan sesuai arti sebenarnya.'
+          },
+          // BIN-TP4 (3 soal)
+          {
+            id: 'bin-12', tpId: 'BIN-TP4', bab: 'Bab 2',
+            q: 'Perhatikan kalimat: "Kalau tidak memakai kacamata, semua tampak kabur bagi Ruli." Kata "kabur" pada kalimat tersebut berarti...',
+            options: ['Kurang jelas atau tidak dapat melihat dengan jelas', 'Melarikan diri dengan cepat', 'Pulang tanpa pamit', 'Berlari kencang ke rumah'],
+            ans: 0,
+            exp: 'Dalam konteks penglihatan, "kabur" berarti kurang jelas atau tidak tajam terlihat.'
+          },
+          {
+            id: 'bin-13', tpId: 'BIN-TP4', bab: 'Bab 2',
+            q: 'Kata yang sama lafal dan ejaannya tetapi memiliki makna berbeda (seperti "bisa" = racun ular atau dapat/mampu) disebut...',
+            options: ['Homonim', 'Antonim', 'Akronim', 'Singkatan'],
+            ans: 0,
+            exp: 'Homonim adalah kata yang ejaan dan pelafalannya sama, namun maknanya berbeda.'
+          },
+          {
+            id: 'bin-14', tpId: 'BIN-TP4', bab: 'Bab 2',
+            q: 'Dalam cerita "Kepala Suku Len", tanaman sukulen tidak boleh sering disiram karena...',
+            options: ['Daunnya tebal menyimpan air sehingga terlalu banyak air bisa membuatnya membusuk', 'Akarnya tidak suka air sama sekali', 'Tanaman itu terbuat dari plastik', 'Daunnya akan berubah menjadi batu'],
+            ans: 0,
+            exp: 'Tanaman sukulen menyimpan cadangan air pada daunnya yang tebal sehingga penyiraman berlebih dapat membusukkannya.'
+          },
+          // BIN-TP5 (4 soal)
+          {
+            id: 'bin-15', tpId: 'BIN-TP5', bab: 'Bab 2',
+            q: 'Kata dasar + awalan me- yang mengalami peluluhan huruf awal "s" adalah...',
+            options: ['me- + siram → menyiram', 'me- + lihat → melihat', 'me- + buka → membuka', 'me- + dengar → mendengar'],
+            ans: 0,
+            exp: 'Awalan me- + siram meluluhkan huruf "s" menjadi "menyiram".'
+          },
+          {
+            id: 'bin-16', tpId: 'BIN-TP5', bab: 'Bab 2',
+            q: 'Bentuk kata berawalan me- yang tepat dari kata dasar "tulis" adalah...',
+            options: ['menulis', 'metulis', 'mentulis', 'menyulis'],
+            ans: 0,
+            exp: 'Huruf awal "t" pada kata dasar "tulis" luluh saat mendapat awalan me- menjadi "menulis".'
+          },
+          {
+            id: 'bin-17', tpId: 'BIN-TP5', bab: 'Bab 2',
+            q: 'Kata dasar dari kata berimbuhan "memasak" adalah...',
+            options: ['masak', 'pasak', 'asak', 'sak'],
+            ans: 0,
+            exp: 'Awalan me- + masak → memasak (huruf "m" tidak luluh).'
+          },
+          {
+            id: 'bin-18', tpId: 'BIN-TP5', bab: 'Bab 2',
+            q: 'Bentuk kata berawalan me- yang tepat dari kata dasar "sapu" adalah...',
+            options: ['menyapu', 'mesapu', 'mensapu', 'mengapu'],
+            ans: 0,
+            exp: 'Huruf awal "s" pada "sapu" luluh menjadi "menyapu".'
+          },
+          // BIN-TP6 (3 soal)
+          {
+            id: 'bin-19', tpId: 'BIN-TP6', bab: 'Bab 2',
+            q: 'Kata hubung yang tepat untuk melengkapi kalimat majemuk setara yang menunjukkan pertentangan: "Sani menyalakan kipas angin, ... Kak Lita mematikannya." adalah...',
+            options: ['tetapi', 'sehingga', 'dan', 'lalu'],
+            ans: 0,
+            exp: 'Konjungsi "tetapi" digunakan untuk menghubungkan dua hal yang bertentangan.'
+          },
+          {
+            id: 'bin-20', tpId: 'BIN-TP6', bab: 'Bab 2',
+            q: 'Kata hubung yang tepat untuk menunjukkan sebab-akibat: "Kak Lita membuka jendela lebar-lebar ... udara segar masuk ke kamar." adalah...',
+            options: ['sehingga', 'tetapi', 'melainkan', 'padahal'],
+            ans: 0,
+            exp: 'Konjungsi "sehingga" menghubungkan sebab dengan akibat yang ditimbulkan.'
+          },
+          {
+            id: 'bin-21', tpId: 'BIN-TP6', bab: 'Bab 2',
+            q: 'Dalam cerita "Ada Vampir di Rumah Ini", yang dimaksud "vampir listrik" adalah...',
+            options: ['Peralatan elektronik yang tetap menyedot daya listrik walau sudah dimatikan karena stekernya masih menancap', 'Kelelawar sungguhan di dalam rumah', 'Lampu senter baterai', 'Kipas angin yang rusak'],
+            ans: 0,
+            exp: 'Istilah kiasan dalam cerita tersebut menggambarkan daya listrik yang tetap mengalir saat steker dibiarkan menancap.'
+          },
+          // BIN-TP11 (4 soal)
+          {
+            id: 'bin-22', tpId: 'BIN-TP11', bab: 'Bab 4',
+            q: 'Orang yang mengajukan pertanyaan untuk menggali informasi dalam kegiatan wawancara disebut...',
+            options: ['Pewawancara', 'Narasumber', 'Penonton', 'Editor'],
+            ans: 0,
+            exp: 'Pewawancara adalah pihak yang bertanya, sedangkan narasumber adalah pihak yang memberikan informasi/jawaban.'
+          },
+          {
+            id: 'bin-23', tpId: 'BIN-TP11', bab: 'Bab 4',
+            q: 'Sikap yang baik saat melakukan wawancara dengan narasumber adalah...',
+            options: ['Menyapa dengan santun, berbicara jelas, dan mendengarkan jawaban dengan saksama', 'Memotong pembicaraan narasumber terus-menerus', 'Berbicara dengan nada membentak', 'Datang terlambat tanpa memberi kabar'],
+            ans: 0,
+            exp: 'Wawancara yang baik dilakukan dengan sopan, jelas, dan menghargai narasumber.'
+          },
+          {
+            id: 'bin-24', tpId: 'BIN-TP11', bab: 'Bab 4',
+            q: 'Majas personifikasi adalah gaya bahasa yang...',
+            options: ['Mengumpamakan benda mati seolah-olah bersikap atau bertingkah seperti manusia', 'Membandingkan dua hal dengan kata "seperti"', 'Menuliskan angka satuan', 'Menyebutkan fakta tanpa kiasan'],
+            ans: 0,
+            exp: 'Personifikasi memberi sifat/tindakan manusia pada benda mati atau hal nonmanusia.'
+          },
+          {
+            id: 'bin-25', tpId: 'BIN-TP11', bab: 'Bab 4',
+            q: 'Kalimat berikut yang mengandung majas personifikasi adalah...',
+            options: ['Pensil Dita menari-nari di atas kertas saat ia menulis.', 'Budi membeli buku tulis baru di toko.', 'Lapangan sekolah sangat luas.', 'Air sungai mengalir ke hilir.'],
+            ans: 0,
+            exp: 'Pensil (benda mati) diumpamakan "menari-nari" seperti manusia.'
+          }
+        ]
+      }
+    };
+
+    // State Management
+    const CLASS4_STUDENTS = [
+      { no: '01', name: 'Ahmad Rizkianor' },
+      { no: '02', name: 'Arsyila Romeesa Farzana' },
+      { no: '03', name: 'Fadhil Abbas' },
+      { no: '04', name: 'Ibrahim Amjad Assegaf' },
+      { no: '05', name: 'Ikhwan Faris' },
+      { no: '06', name: 'Khanza Azkiya' },
+      { no: '07', name: 'Nur Amira Najmi' },
+      { no: '08', name: 'Maulida Fitria' },
+      { no: '09', name: 'Muhammad Abidzar Alghifari' },
+      { no: '10', name: 'Muhammad Aliff Ali' },
+      { no: '11', name: 'Muhammad Arya' },
+      { no: '12', name: 'Muhammad Ashim' },
+      { no: '13', name: 'Muhammad Husin Al Ghojali' },
+      { no: '14', name: 'Muhammad Nauval Setiawan' },
+      { no: '15', name: 'Muhammad Nizam Akbar' },
+      { no: '16', name: 'Muhammad Rezky Firdaus' },
+      { no: '17', name: 'Muhammad Risky' },
+      { no: '18', name: 'Muhammad Wafi' },
+      { no: '19', name: 'Naina Faira' },
+      { no: '20', name: 'Novita Syaifi' },
+      { no: '21', name: 'Nur Asyifa' },
+      { no: '22', name: 'Purnama Inayah' },
+      { no: '23', name: "Sa'da Alifa" },
+      { no: '24', name: 'Siti Fatimah' },
+      { no: '25', name: 'Syarifah Haibatul Azizah' },
+      { no: '26', name: 'Ulvi Aidi Ariani' },
+      { no: '27', name: 'Uswatun Hasanah' },
+      { no: '28', name: 'Vanya Nazila' }
+    ];
+
+    const TEACHER_PORTAL_PASS = 'Tahura*1028';
+
+    const state = {
+      activeSubjectId: 'ipas',
+      activeQuestionIndex: 0,
+      answers: {}, // { [questionId]: optionIndex }
+      studentName: CLASS4_STUDENTS[0].name,
+      studentNo: CLASS4_STUDENTS[0].no,
+      instantFeedback: true,
+      roster: [...CLASS4_STUDENTS],
+      savedResults: {}, // { [studentKey]: { no, name, updatedAt, answers, subjectScores, grandAvg } }
+      teacherUnlocked: false,
+      selectedTeacherStudentKey: null
+    };
+
+    const STORAGE_KEY = 'kuis_sumatif_kelas4_sd_v1';
+
+    function getStudentKey(no, name) {
+      return `${(no || '').trim().toLowerCase()}|${(name || '').trim().toLowerCase()}`;
+    }
+
+    function computeAllSubjectScoresFromAnswers(answerMap) {
+      const prevAnswers = state.answers;
+      state.answers = answerMap || {};
+      const scores = {};
+      let sum = 0;
+      const keys = Object.keys(QUIZ_DATA);
+      keys.forEach((k) => {
+        const rec = calculateSubjectRecap(k);
+        scores[k] = Number(rec.avgScore.toFixed(2));
+        sum += rec.avgScore;
+      });
+      state.answers = prevAnswers;
+      return {
+        subjectScores: scores,
+        grandAvg: keys.length > 0 ? Number((sum / keys.length).toFixed(2)) : 0
+      };
+    }
+
+    function saveCurrentStudentToRecords(silent = false) {
+      const cleanName = (state.studentName || '').trim();
+      const cleanNo = (state.studentNo || '').trim() || '-';
+      if (!cleanName) {
+        if (!silent) showBanner('Silakan pilih atau ketik Nama Siswa Kelas 4 terlebih dahulu sebelum menyimpan hasil.', 'warning');
+        return;
+      }
+
+      const key = getStudentKey(cleanNo, cleanName);
+      if (!state.roster.some((s) => s.name.toLowerCase() === cleanName.toLowerCase())) {
+        state.roster.push({ no: cleanNo, name: cleanName });
+      }
+
+      const computed = computeAllSubjectScoresFromAnswers(state.answers);
+      state.savedResults[key] = {
+        key,
+        no: cleanNo,
+        name: cleanName,
+        updatedAt: new Date().toLocaleString('id-ID'),
+        answers: { ...state.answers },
+        subjectScores: computed.subjectScores,
+        grandAvg: computed.grandAvg
+      };
+      state.selectedTeacherStudentKey = key;
+      saveState();
+
+      if (!silent) {
+        showBanner(`Hasil akhir ${cleanName} (Absen ${cleanNo}) berhasil disimpan ke Portal Guru!`, 'success');
+      }
+      if (state.teacherUnlocked) {
+        renderTeacherDashboard();
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.activeSubjectId && QUIZ_DATA[parsed.activeSubjectId]) {
+          state.activeSubjectId = parsed.activeSubjectId;
+        }
+        if (typeof parsed.activeQuestionIndex === 'number') {
+          state.activeQuestionIndex = parsed.activeQuestionIndex;
+        }
+        if (parsed.answers && typeof parsed.answers === 'object') {
+          state.answers = parsed.answers;
+        }
+        if (typeof parsed.studentName === 'string') {
+          state.studentName = parsed.studentName;
+        }
+        if (typeof parsed.studentNo === 'string') {
+          state.studentNo = parsed.studentNo;
+        }
+        if (typeof parsed.instantFeedback === 'boolean') {
+          state.instantFeedback = parsed.instantFeedback;
+        }
+        if (Array.isArray(parsed.roster) && parsed.roster.length > 0) {
+          state.roster = parsed.roster;
+        }
+        if (parsed.savedResults && typeof parsed.savedResults === 'object') {
+          state.savedResults = parsed.savedResults;
+        }
+      } catch (err) {
+        console.warn('Gagal memuat data tersimpan:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeSubjectId: state.activeSubjectId,
+          activeQuestionIndex: state.activeQuestionIndex,
+          answers: state.answers,
+          studentName: state.studentName,
+          studentNo: state.studentNo,
+          instantFeedback: state.instantFeedback,
+          roster: state.roster,
+          savedResults: state.savedResults
+        }));
+      } catch (err) {
+        console.warn('Gagal menyimpan data:', err);
+      }
+    }
+
+    function showBanner(message, type = 'info') {
+      const banner = document.getElementById('feedback-banner');
+      if (!banner) return;
+      const styles = {
+        info: 'bg-sky-50 text-sky-900 border-sky-200',
+        success: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        warning: 'bg-amber-50 text-amber-900 border-amber-200'
+      };
+      banner.className = `mb-4 rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 ${styles[type] || styles.info}`;
+      banner.innerHTML = `
+        <span>${message}</span>
+        <button type="button" onclick="document.getElementById('feedback-banner').classList.add('hidden')" class="text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer">Tutup</button>
+      `;
+      banner.classList.remove('hidden');
+    }
+
+    /**
+     * Menghitung rekap nilai per TP dan nilai akhir rata-rata mapel
+     * - Tiap TP dihitung dari persentase jawaban benar pada TP tersebut (0 - 100)
+     * - Nilai akhir mapel = rata-rata skor seluruh TP pada mapel tersebut
+     */
+    function calculateSubjectRecap(subjectId) {
+      const subj = QUIZ_DATA[subjectId];
+      const tpResults = subj.tps.map((tp) => {
+        const tpQuestions = subj.questions.filter((q) => q.tpId === tp.id);
+        let correctCount = 0;
+        let answeredCount = 0;
+
+        tpQuestions.forEach((q) => {
+          const chosen = state.answers[q.id];
+          if (chosen !== undefined) {
+            answeredCount++;
+            if (chosen === q.ans) correctCount++;
+          }
+        });
+
+        const total = tpQuestions.length;
+        const score = total > 0 ? (correctCount / total) * 100 : 0;
+
+        return {
+          ...tp,
+          total,
+          answered: answeredCount,
+          correct: correctCount,
+          score
+        };
+      });
+
+      const avgScore = tpResults.length > 0
+        ? tpResults.reduce((acc, item) => acc + item.score, 0) / tpResults.length
+        : 0;
+
+      const totalQuestions = subj.questions.length;
+      const totalAnswered = subj.questions.filter((q) => state.answers[q.id] !== undefined).length;
+      const totalCorrect = subj.questions.filter((q) => state.answers[q.id] === q.ans).length;
+
+      return {
+        subjectId,
+        subjectName: subj.name,
+        fullName: subj.fullName,
+        scopeLabel: subj.scopeLabel,
+        tpResults,
+        avgScore,
+        totalQuestions,
+        totalAnswered,
+        totalCorrect
+      };
+    }
+
+    function formatScore(num) {
+      return num.toFixed(1).replace('.', ',');
+    }
+
+    function getPredicate(score) {
+      if (score >= 85) return { text: 'Sangat Baik (A)', cls: 'bg-emerald-100 text-emerald-800' };
+      if (score >= 75) return { text: 'Baik / Tuntas (B)', cls: 'bg-teal-100 text-teal-800' };
+      if (score >= 60) return { text: 'Cukup (C)', cls: 'bg-amber-100 text-amber-800' };
+      return { text: 'Perlu Bimbingan (D)', cls: 'bg-rose-100 text-rose-800' };
+    }
+
+    function renderSubjectTabs() {
+      const tabsContainer = document.getElementById('subject-tabs');
+      const subjectKeys = Object.keys(QUIZ_DATA);
+
+      let grandAnswered = 0;
+      let grandTotal = 0;
+
+      tabsContainer.innerHTML = subjectKeys.map((key) => {
+        const subj = QUIZ_DATA[key];
+        const recap = calculateSubjectRecap(key);
+        grandAnswered += recap.totalAnswered;
+        grandTotal += recap.totalQuestions;
+
+        const isActive = state.activeSubjectId === key;
+        return `
+          <button
+            type="button"
+            data-subject="${key}"
+            class="subject-tab-btn text-left p-3 rounded-2xl border transition cursor-pointer ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
+                : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-xs sm:text-sm truncate">${subj.name}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                isActive ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700'
+              }">${formatScore(recap.avgScore)}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] ${isActive ? 'text-indigo-100' : 'text-slate-500'}">
+              <span>${recap.totalAnswered}/${recap.totalQuestions} soal</span>
+              <span>${subj.tps.length} TP</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('overall-progress-badge').textContent = `${grandAnswered} / ${grandTotal} Soal Dijawab`;
+
+      tabsContainer.querySelectorAll('.subject-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSubj = btn.getAttribute('data-subject');
+          if (nextSubj && QUIZ_DATA[nextSubj]) {
+            state.activeSubjectId = nextSubj;
+            state.activeQuestionIndex = 0;
+            saveState();
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function renderActiveSubjectHeader() {
+      const subj = QUIZ_DATA[state.activeSubjectId];
+      const recap = calculateSubjectRecap(state.activeSubjectId);
+      const headerCard = document.getElementById('subject-header-card');
+      headerCard.className = `p-4 sm:p-6 bg-gradient-to-r ${subj.gradient} text-white`;
+
+      headerCard.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-xs mb-1.5">
+              <span>${subj.scopeLabel}</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold">${subj.fullName}</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-0.5">
+              Terdiri atas ${subj.tps.length} Tujuan Pembelajaran (TP) • 25 Soal Pilihan Ganda
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between bg-white/15 rounded-2xl px-4 py-2.5 shrink-0">
+            <span class="text-[11px] uppercase tracking-wider text-white/85 font-semibold">Nilai Rata-Rata TP</span>
+            <span class="font-display text-2xl sm:text-3xl font-bold">${formatScore(recap.avgScore)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionNumbers() {
+      const subj = QUIZ_DATA[state.activeSubjectId];
+      const navContainer = document.getElementById('question-numbers');
+
+      navContainer.innerHTML = subj.questions.map((q, idx) => {
+        const isCurrent = idx === state.activeQuestionIndex;
+        const chosen = state.answers[q.id];
+        const isAnswered = chosen !== undefined;
+
+        let btnClass = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        if (isCurrent) {
+          btnClass = 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300';
+        } else if (isAnswered) {
+          if (state.instantFeedback) {
+            btnClass = chosen === q.ans
+              ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+              : 'bg-rose-100 text-rose-900 border-rose-300';
+          } else {
+            btnClass = 'bg-sky-100 text-sky-900 border-sky-300';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            data-q-index="${idx}"
+            class="q-num-btn w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-xs font-bold border transition cursor-pointer ${btnClass}"
+          >${idx + 1}</button>
+        `;
+      }).join('');
+
+      navContainer.querySelectorAll('.q-num-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const index = Number(btn.getAttribute('data-q-index'));
+          if (!Number.isNaN(index)) {
+            state.activeQuestionIndex = index;
+            saveState();
+            renderQuestionArea();
+            renderQuestionNumbers();
+          }
+        });
+      });
+    }
+
+    function renderQuestionArea() {
+      const subj = QUIZ_DATA[state.activeSubjectId];
+      const totalQ = subj.questions.length;
+      if (state.activeQuestionIndex >= totalQ) state.activeQuestionIndex = 0;
+      if (state.activeQuestionIndex < 0) state.activeQuestionIndex = 0;
+
+      const q = subj.questions[state.activeQuestionIndex];
+      const tpObj = subj.tps.find((t) => t.id === q.tpId);
+      const chosen = state.answers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const container = document.getElementById('question-container');
+
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        const isSelected = chosen === optIdx;
+        const isCorrectOpt = optIdx === q.ans;
+
+        let cardCls = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+        let badgeCls = 'bg-slate-100 text-slate-700 border-slate-300';
+
+        if (isSelected) {
+          cardCls = 'bg-indigo-50 border-indigo-600 text-indigo-950 ring-1 ring-indigo-600';
+          badgeCls = 'bg-indigo-600 text-white border-indigo-600';
+        }
+
+        if (state.instantFeedback && chosen !== undefined) {
+          if (isCorrectOpt) {
+            cardCls = 'bg-emerald-50 border-emerald-600 text-emerald-950 ring-1 ring-emerald-600';
+            badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (isSelected && !isCorrectOpt) {
+            cardCls = 'bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500';
+            badgeCls = 'bg-rose-600 text-white border-rose-600';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            data-opt-index="${optIdx}"
+            class="option-card w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer ${cardCls}"
+          >
+            <span class="w-8 h-8 rounded-xl border font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      let explanationHtml = '';
+      if (state.instantFeedback && chosen !== undefined) {
+        const isRight = chosen === q.ans;
+        explanationHtml = `
+          <div class="mt-5 p-4 rounded-2xl border ${
+            isRight ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950' : 'bg-amber-50/90 border-amber-200 text-amber-950'
+          }">
+            <div class="flex items-center gap-2 font-bold text-sm mb-1">
+              <span>${isRight ? 'Hebat! Jawabanmu Tepat!' : 'Yuk, Pelajari Pembahasannya!'}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${
+                isRight ? 'bg-emerald-200/80 text-emerald-900' : 'bg-amber-200/80 text-amber-900'
+              }">Kunci: ${letters[q.ans]}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed opacity-90">${q.exp}</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">
+              Soal ${state.activeQuestionIndex + 1} dari ${totalQ}
+            </span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+              ${q.bab}
+            </span>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+            ${tpObj ? tpObj.id : q.tpId}
+          </span>
+        </div>
+
+        <div class="text-[11px] sm:text-xs text-teal-800 bg-teal-50/70 border border-teal-100 rounded-xl px-3 py-2 mb-4">
+          <strong>Target TP:</strong> ${tpObj ? tpObj.label : q.tpId}
+        </div>
+
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+          ${q.q}
+        </h3>
+
+        <div class="space-y-2.5">
+          ${optionsHtml}
+        </div>
+
+        ${explanationHtml}
+      `;
+
+      container.querySelectorAll('.option-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const optIdx = Number(btn.getAttribute('data-opt-index'));
+          if (!Number.isNaN(optIdx)) {
+            state.answers[q.id] = optIdx;
+            saveState();
+            renderAll();
+          }
+        });
+      });
+
+      document.getElementById('btn-prev').disabled = state.activeQuestionIndex === 0;
+      document.getElementById('btn-next').disabled = state.activeQuestionIndex === totalQ - 1;
+    }
+
+    function renderRecapSidebar() {
+      const subj = QUIZ_DATA[state.activeSubjectId];
+      const recap = calculateSubjectRecap(state.activeSubjectId);
+
+      document.getElementById('recap-subject-title').textContent = `${subj.name} (${subj.scopeLabel})`;
+      document.getElementById('recap-subject-avg').textContent = formatScore(recap.avgScore);
+
+      const tpListEl = document.getElementById('tp-breakdown-list');
+      tpListEl.innerHTML = recap.tpResults.map((tp) => {
+        const pct = Math.max(0, Math.min(100, tp.score));
+        const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 60 ? 'bg-amber-500' : 'bg-indigo-500';
+        return `
+          <div class="p-3 rounded-2xl border border-slate-200/90 bg-slate-50/60">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">${tp.bab} • ${tp.id}</span>
+                <p class="text-xs font-bold text-slate-800 mt-1 leading-snug">${tp.label}</p>
+              </div>
+              <span class="font-display text-base font-bold text-slate-900 shrink-0">${formatScore(tp.score)}</span>
+            </div>
+            <div class="mt-2 w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
+              <span>Benar: <strong class="text-slate-700">${tp.correct}/${tp.total}</strong> soal</span>
+              <span>Terjawab: ${tp.answered}/${tp.total}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // All 6 Subjects Final Average Summary
+      const subjectKeys = Object.keys(QUIZ_DATA);
+      const allRecaps = subjectKeys.map((k) => calculateSubjectRecap(k));
+      const grandAvg = allRecaps.reduce((sum, r) => sum + r.avgScore, 0) / allRecaps.length;
+      document.getElementById('grand-average-score').textContent = formatScore(grandAvg);
+
+      const allSubjEl = document.getElementById('all-subjects-summary');
+      allSubjEl.innerHTML = allRecaps.map((r) => {
+        const pred = getPredicate(r.avgScore);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-100 bg-slate-50/80">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-slate-800 truncate">${r.subjectName}</div>
+              <div class="text-[11px] text-slate-500">${r.totalAnswered}/${r.totalQuestions} soal • ${r.tpResults.length} TP</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="hidden sm:inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${pred.cls}">${pred.text}</span>
+              <span class="font-display text-base sm:text-lg font-bold text-indigo-700">${formatScore(r.avgScore)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPlainTextRecap() {
+      const nama = (state.studentName || '').trim() || 'Belum Diisi';
+      const absen = (state.studentNo || '').trim() || '-';
+      const subjectKeys = Object.keys(QUIZ_DATA);
+      const allRecaps = subjectKeys.map((k) => calculateSubjectRecap(k));
+      const grandAvg = allRecaps.reduce((s, r) => s + r.avgScore, 0) / allRecaps.length;
+
+      let lines = [
+        'REKAP NILAI KUIS SUMATIF KELAS 4 SD (KURIKULUM MERDEKA)',
+        `Nama Siswa : ${nama} | No. Absen: ${absen}`,
+        `Rata-rata Umum Semua Mapel: ${formatScore(grandAvg)}`,
+        '------------------------------------------------------------'
+      ];
+
+      allRecaps.forEach((r) => {
+        lines.push(`\n[${r.subjectName} — ${r.scopeLabel}]`);
+        lines.push(`Nilai Akhir Mapel (Rata-rata Per TP): ${formatScore(r.avgScore)} (Benar ${r.totalCorrect}/${r.totalQuestions} soal)`);
+        r.tpResults.forEach((tp) => {
+          lines.push(`  • ${tp.id} (${tp.bab}): ${formatScore(tp.score)} [Benar ${tp.correct}/${tp.total}]`);
+        });
+      });
+
+      return lines.join('\n');
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showBanner('Rekap nilai per TP dan per mapel berhasil disalin ke papan klip!', 'success');
+        } else {
+          showBanner('Tidak dapat menyalin otomatis. Silakan gunakan tombol Cetak / Simpan PDF.', 'warning');
+        }
+      } catch (err) {
+        showBanner('Terjadi kendala saat menyalin teks rekap.', 'warning');
+      }
+    }
+
+    function openFullRecapModal() {
+      const modal = document.getElementById('full-recap-modal');
+      const content = document.getElementById('full-recap-content');
+      const subtitle = document.getElementById('modal-student-subtitle');
+
+      const nama = (state.studentName || '').trim() || 'Siswa Kelas 4';
+      const absen = (state.studentNo || '').trim() || '-';
+      subtitle.textContent = `Nama: ${nama} • No. Absen: ${absen} • Semester Ganjil 2026/2027`;
+
+      const allRecaps = Object.keys(QUIZ_DATA).map((k) => calculateSubjectRecap(k));
+      const grandAvg = allRecaps.reduce((s, r) => s + r.avgScore, 0) / allRecaps.length;
+
+      content.innerHTML = `
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Ringkasan Nilai Akhir</div>
+            <div class="text-sm text-slate-700 mt-0.5">Nilai akhir setiap mapel dihitung dari rata-rata skor seluruh TP pada bab terkait.</div>
+          </div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-800">
+            Rata-rata Umum: ${formatScore(grandAvg)}
+          </div>
+        </div>
+
+        ${allRecaps.map((r) => {
+          const pred = getPredicate(r.avgScore);
+          return `
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+              <div class="px-4 py-3 bg-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">${r.fullName}</span>
+                  <span class="text-xs text-slate-500 ml-2">(${r.scopeLabel})</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${pred.cls}">${pred.text}</span>
+                  <span class="font-display text-lg font-bold text-indigo-700">Nilai Akhir: ${formatScore(r.avgScore)}</span>
+                </div>
+              </div>
+              <div class="p-3 sm:p-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                      <th class="py-2 pr-3 font-semibold">Kode TP</th>
+                      <th class="py-2 pr-3 font-semibold">Bab</th>
+                      <th class="py-2 pr-3 font-semibold">Tujuan Pembelajaran (ATP)</th>
+                      <th class="py-2 pr-3 font-semibold text-center">Benar/Soal</th>
+                      <th class="py-2 font-semibold text-right">Skor TP</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${r.tpResults.map((tp) => `
+                      <tr>
+                        <td class="py-2 pr-3 font-bold text-teal-800 whitespace-nowrap">${tp.id}</td>
+                        <td class="py-2 pr-3 text-slate-600 whitespace-nowrap">${tp.bab}</td>
+                        <td class="py-2 pr-3 text-slate-800">${tp.label}</td>
+                        <td class="py-2 pr-3 text-center font-medium">${tp.correct}/${tp.total}</td>
+                        <td class="py-2 text-right font-bold text-slate-900">${formatScore(tp.score)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function renderAll() {
+      renderStudentSelector();
+      renderSubjectTabs();
+      renderActiveSubjectHeader();
+      renderQuestionNumbers();
+      renderQuestionArea();
+      renderRecapSidebar();
+      if (state.teacherUnlocked) {
+        renderTeacherDashboard();
+      }
+    }
+
+    function renderStudentSelector() {
+      const nameInput = document.getElementById('student-name');
+      const noInput = document.getElementById('student-no');
+      let selectEl = document.getElementById('student-class4-select');
+
+      if (!selectEl && nameInput && nameInput.parentElement) {
+        selectEl = document.createElement('select');
+        selectEl.id = 'student-class4-select';
+        selectEl.className = 'w-full px-3 py-1.5 mb-1.5 text-xs sm:text-sm bg-indigo-50/70 border border-indigo-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        nameInput.parentElement.insertBefore(selectEl, nameInput);
+
+        selectEl.addEventListener('change', (e) => {
+          const chosenName = e.target.value;
+          if (!chosenName) return;
+          const found = state.roster.find((item) => item.name === chosenName);
+          state.studentName = chosenName;
+          if (found) {
+            state.studentNo = found.no;
+          }
+          const key = getStudentKey(state.studentNo, state.studentName);
+          if (state.savedResults[key] && state.savedResults[key].answers) {
+            state.answers = { ...state.savedResults[key].answers };
+          }
+          saveState();
+          renderAll();
+        });
+      }
+
+      if (selectEl) {
+        const optionsHtml = [
+          `<option value="">-- Pilih Siswa Kelas 4 --</option>`,
+          ...state.roster.map((st) => {
+            const selected = st.name.toLowerCase() === (state.studentName || '').trim().toLowerCase() ? 'selected' : '';
+            return `<option value="${st.name}" ${selected}>${st.no} - ${st.name}</option>`;
+          })
+        ].join('');
+        selectEl.innerHTML = optionsHtml;
+      }
+
+      if (nameInput) nameInput.value = state.studentName;
+      if (noInput) noInput.value = state.studentNo;
+    }
+
+    function openTeacherPortalModal() {
+      const modal = document.getElementById('teacher-portal-modal');
+      const loginBox = document.getElementById('teacher-login-box');
+      const dashBox = document.getElementById('teacher-dashboard-box');
+      const errEl = document.getElementById('teacher-login-error');
+      const passInput = document.getElementById('teacher-password-input');
+
+      modal.classList.remove('hidden');
+      if (errEl) errEl.classList.add('hidden');
+      if (passInput) passInput.value = '';
+
+      if (state.teacherUnlocked) {
+        loginBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+        renderTeacherDashboard();
+      } else {
+        loginBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+        if (passInput) passInput.focus();
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const tbody = document.getElementById('teacher-scores-tbody');
+      const countEl = document.getElementById('teacher-student-count');
+      const detailEl = document.getElementById('teacher-selected-detail');
+      if (!tbody) return;
+
+      const currentComputed = computeAllSubjectScoresFromAnswers(state.answers);
+      const currentKey = getStudentKey(state.studentNo, state.studentName);
+
+      // Build rows from roster + any extra saved students
+      const rowMap = new Map();
+      state.roster.forEach((st) => {
+        const k = getStudentKey(st.no, st.name);
+        const saved = state.savedResults[k];
+        const isCurrent = k === currentKey && (state.studentName || '').trim() !== '';
+        const scores = saved
+          ? saved.subjectScores
+          : (isCurrent ? currentComputed.subjectScores : { ipas: 0, matematika: 0, pancasila: 0, seni: 0, pjok: 0, bahasa: 0 });
+        const avg = saved
+          ? saved.grandAvg
+          : (isCurrent ? currentComputed.grandAvg : 0);
+
+        rowMap.set(k, {
+          key: k,
+          no: st.no,
+          name: st.name,
+          scores,
+          avg,
+          hasSaved: Boolean(saved),
+          isCurrent
+        });
+      });
+
+      Object.values(state.savedResults).forEach((rec) => {
+        if (!rowMap.has(rec.key)) {
+          rowMap.set(rec.key, {
+            key: rec.key,
+            no: rec.no,
+            name: rec.name,
+            scores: rec.subjectScores,
+            avg: rec.grandAvg,
+            hasSaved: true,
+            isCurrent: rec.key === currentKey
+          });
+        }
+      });
+
+      const rows = Array.from(rowMap.values());
+      if (countEl) {
+        countEl.textContent = `${rows.length} Siswa Kelas 4`;
+      }
+
+      tbody.innerHTML = rows.map((r) => {
+        const s = r.scores || {};
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-semibold text-slate-600">${r.no}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900">
+              <div>${r.name}</div>
+              <div class="text-[11px] font-normal text-slate-500">
+                ${r.isCurrent ? 'Sedang aktif mengerjakan' : (r.hasSaved ? 'Tersimpan' : 'Belum ada jawaban tersimpan')}
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-center font-semibold text-emerald-700">${formatScore(Number(s.ipas || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-indigo-700">${formatScore(Number(s.matematika || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-rose-700">${formatScore(Number(s.pancasila || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-amber-700">${formatScore(Number(s.seni || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-sky-700">${formatScore(Number(s.pjok || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-semibold text-purple-700">${formatScore(Number(s.bahasa || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-display font-bold text-slate-900">${formatScore(Number(r.avg || 0))}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <button type="button" data-inspect-key="${r.key}" class="teacher-inspect-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 cursor-pointer">
+                Detail TP
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.teacher-inspect-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedTeacherStudentKey = btn.getAttribute('data-inspect-key');
+          renderTeacherStudentDetail();
+        });
+      });
+
+      if (!state.selectedTeacherStudentKey && rows.length > 0) {
+        state.selectedTeacherStudentKey = rows[0].key;
+      }
+      renderTeacherStudentDetail();
+    }
+
+    function renderTeacherStudentDetail() {
+      const detailEl = document.getElementById('teacher-selected-detail');
+      if (!detailEl) return;
+
+      const targetKey = state.selectedTeacherStudentKey;
+      if (!targetKey) {
+        detailEl.classList.add('hidden');
+        return;
+      }
+
+      const saved = state.savedResults[targetKey];
+      const rosterItem = state.roster.find((s) => getStudentKey(s.no, s.name) === targetKey);
+      const currentKey = getStudentKey(state.studentNo, state.studentName);
+
+      const studentName = saved ? saved.name : (rosterItem ? rosterItem.name : 'Siswa Kelas 4');
+      const studentNo = saved ? saved.no : (rosterItem ? rosterItem.no : '-');
+      const answersToUse = saved ? saved.answers : (targetKey === currentKey ? state.answers : {});
+
+      const prevAnswers = state.answers;
+      state.answers = answersToUse || {};
+      const subjectRecaps = Object.keys(QUIZ_DATA).map((k) => calculateSubjectRecap(k));
+      state.answers = prevAnswers;
+
+      detailEl.classList.remove('hidden');
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Rincian Nilai Akhir Tiap Mapel</span>
+            <h5 class="font-display text-base sm:text-lg font-bold text-slate-900">${studentNo} - ${studentName}</h5>
+          </div>
+          <span class="text-xs text-slate-600">${saved ? `Diperbarui: ${saved.updatedAt}` : 'Menampilkan progres saat ini'}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          ${subjectRecaps.map((rec) => `
+            <div class="bg-white border border-indigo-100 rounded-xl p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">${rec.subjectName}</span>
+                <span class="font-display text-base font-bold text-indigo-700">${formatScore(rec.avgScore)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">
+                Benar ${rec.totalCorrect}/${rec.totalQuestions} soal • ${rec.tpResults.length} TP
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindEvents() {
+      const nameInput = document.getElementById('student-name');
+      const noInput = document.getElementById('student-no');
+      const feedbackToggle = document.getElementById('instant-feedback-toggle');
+
+      nameInput.value = state.studentName;
+      noInput.value = state.studentNo;
+      feedbackToggle.checked = state.instantFeedback;
+
+      nameInput.addEventListener('input', (e) => {
+        state.studentName = e.target.value;
+        saveState();
+        renderStudentSelector();
+      });
+
+      noInput.addEventListener('input', (e) => {
+        state.studentNo = e.target.value;
+        saveState();
+        renderStudentSelector();
+      });
+
+      feedbackToggle.addEventListener('change', (e) => {
+        state.instantFeedback = e.target.checked;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        if (state.activeQuestionIndex > 0) {
+          state.activeQuestionIndex--;
+          saveState();
+          renderQuestionArea();
+          renderQuestionNumbers();
+        }
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const total = QUIZ_DATA[state.activeSubjectId].questions.length;
+        if (state.activeQuestionIndex < total - 1) {
+          state.activeQuestionIndex++;
+          saveState();
+          renderQuestionArea();
+          renderQuestionNumbers();
+        }
+      });
+
+      document.getElementById('btn-clear-answer').addEventListener('click', () => {
+        const q = QUIZ_DATA[state.activeSubjectId].questions[state.activeQuestionIndex];
+        if (q && state.answers[q.id] !== undefined) {
+          delete state.answers[q.id];
+          saveState();
+          renderAll();
+          showBanner(`Jawaban untuk soal nomor ${state.activeQuestionIndex + 1} telah dihapus.`, 'info');
+        }
+      });
+
+      document.getElementById('btn-finish-subject').addEventListener('click', () => {
+        openFullRecapModal();
+      });
+
+      document.getElementById('btn-view-recap').addEventListener('click', () => {
+        openFullRecapModal();
+      });
+
+      document.getElementById('btn-save-student-result').addEventListener('click', () => {
+        saveCurrentStudentToRecords(false);
+      });
+
+      document.getElementById('btn-teacher-portal').addEventListener('click', () => {
+        openTeacherPortalModal();
+      });
+
+      document.getElementById('btn-teacher-login-submit').addEventListener('click', () => {
+        const passInput = document.getElementById('teacher-password-input');
+        const errEl = document.getElementById('teacher-login-error');
+        if ((passInput.value || '') === TEACHER_PORTAL_PASS) {
+          state.teacherUnlocked = true;
+          if (errEl) errEl.classList.add('hidden');
+          document.getElementById('teacher-login-box').classList.add('hidden');
+          document.getElementById('teacher-dashboard-box').classList.remove('hidden');
+          renderTeacherDashboard();
+        } else if (errEl) {
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('teacher-password-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('btn-teacher-login-submit').click();
+        }
+      });
+
+      document.getElementById('btn-teacher-lock').addEventListener('click', () => {
+        state.teacherUnlocked = false;
+        document.getElementById('teacher-login-box').classList.remove('hidden');
+        document.getElementById('teacher-dashboard-box').classList.add('hidden');
+        document.getElementById('teacher-password-input').value = '';
+      });
+
+      document.getElementById('btn-teacher-save-current').addEventListener('click', () => {
+        saveCurrentStudentToRecords(false);
+      });
+
+      document.getElementById('btn-add-class4-student').addEventListener('click', () => {
+        const newNoEl = document.getElementById('new-class4-no');
+        const newNameEl = document.getElementById('new-class4-name');
+        const nName = (newNameEl.value || '').trim();
+        const nNo = (newNoEl.value || '').trim() || String(state.roster.length + 1).padStart(2, '0');
+        if (!nName) {
+          showBanner('Masukkan nama siswa kelas 4 terlebih dahulu.', 'warning');
+          return;
+        }
+        state.roster.push({ no: nNo, name: nName });
+        newNoEl.value = '';
+        newNameEl.value = '';
+        saveState();
+        renderStudentSelector();
+        renderTeacherDashboard();
+        showBanner(`Siswa kelas 4 "${nName}" berhasil ditambahkan ke daftar.`, 'success');
+      });
+
+      document.getElementById('btn-close-teacher-modal').addEventListener('click', () => {
+        document.getElementById('teacher-portal-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-teacher-modal-close-footer').addEventListener('click', () => {
+        document.getElementById('teacher-portal-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-copy-recap').addEventListener('click', () => {
+        copyTextFallback(buildPlainTextRecap());
+      });
+
+      document.getElementById('btn-modal-copy').addEventListener('click', () => {
+        copyTextFallback(buildPlainTextRecap());
+      });
+
+      document.getElementById('btn-print-recap').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-modal-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        document.getElementById('full-recap-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-modal-done').addEventListener('click', () => {
+        document.getElementById('full-recap-modal').classList.add('hidden');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      if (!state.roster || state.roster.length !== CLASS4_STUDENTS.length || state.roster[0]?.name !== CLASS4_STUDENTS[0].name) {
+        state.roster = [...CLASS4_STUDENTS];
+        state.studentName = CLASS4_STUDENTS[0].name;
+        state.studentNo = CLASS4_STUDENTS[0].no;
+      }
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
