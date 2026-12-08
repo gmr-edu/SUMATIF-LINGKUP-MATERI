@@ -1,13 +1,15 @@
 /**
  * =========================================================================
  * GOOGLE APPS SCRIPT BACKEND — KUIS SUMATIF KELAS 4 SD (KURIKULUM MERDEKA)
- * - Menyajikan halaman web kuis melalui doGet()
+ * - Menyajikan halaman web kuis melalui doGet() (file HTML: index)
  * - Menerima penyimpanan hasil siswa via doPost() ke Google Spreadsheet
  * - Menyediakan rekap hasil siswa untuk Portal Guru via doGet(?action=getResults)
+ * - Mendukung CORS / response JSON agar dapat dipanggil dari web maupun iframe
  * =========================================================================
  */
 
 const SHEET_NAME = 'Rekap_Sumatif_Kelas4';
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwR286eF7J8-zTmw3UuyDCAtirfrs6s3p1vnvwKRVam4MnL9Lq2P9VNweb9k8Cs0KPZ/exec';
 
 /**
  * Mengambil atau membuat sheet rekap hasil siswa kelas 4 di Spreadsheet aktif.
@@ -42,7 +44,7 @@ function getOrCreateRecapSheet() {
 /**
  * Menangani permintaan GET:
  * - Jika ?action=getResults -> mengembalikan data hasil siswa dalam format JSON
- * - Jika tanpa parameter -> menyajikan antarmuka web (HTML)
+ * - Jika tanpa parameter -> menyajikan antarmuka web (index.html)
  */
 function doGet(e) {
   try {
@@ -50,12 +52,16 @@ function doGet(e) {
     if (params.action === 'getResults') {
       const data = readSavedResults_();
       return ContentService
-        .createTextOutput(JSON.stringify({ status: 'ok', results: data }))
+        .createTextOutput(JSON.stringify({
+          status: 'ok',
+          webAppUrl: WEB_APP_URL,
+          results: data
+        }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
     return HtmlService
-      .createHtmlOutputFromFile('kuis-sumatif-kelas-4')
+      .createHtmlOutputFromFile('index')
       .setTitle('Kuis Sumatif Kelas 4 SD — Rekapan Otomatis Per TP & Mapel')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
       .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
@@ -81,6 +87,7 @@ function doPost(e) {
     return ContentService
       .createTextOutput(JSON.stringify({
         status: 'ok',
+        webAppUrl: WEB_APP_URL,
         message: 'Hasil siswa berhasil disimpan ke Spreadsheet.',
         record: savedRecord
       }))
